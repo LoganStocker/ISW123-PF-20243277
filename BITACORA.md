@@ -59,3 +59,7 @@ Se creo la clase Flota en la capa Datos, que implementa IEnumerable de Vehiculo 
 ## 22/11/2026 06:47 PM
 
 Se agrego el paquete Microsoft.Data.SqlClient a la capa Datos y se creo la clase ConexionBD en la carpeta ConexionesCambiosDB, con la cadena de conexion a RentaVehiculosDB.
+
+## 05/12/2026 07:57 PM
+
+Se creo la clase VehiculoDatos en la carpeta ConexionesCambiosDB de la capa Datos, con su primer metodo ObtenerTodos, que lee los vehiculos activos de la base de datos.
