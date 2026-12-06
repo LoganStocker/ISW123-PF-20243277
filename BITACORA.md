@@ -79,3 +79,7 @@ Se agrego el metodo EditarVehiculo a la clase VehiculoDatos, que actualiza la pl
 ## 06/12/2026 06:19 PM
 
 Se agrego el metodo InactivarVehiculo a la clase VehiculoDatos, que marca el vehiculo como inactivo sin borrar la fila, para conservar el historial de reservas. Con esto queda completa la clase VehiculoDatos.
+
+## 06/12/2026 06:35 PM
+
+Se decidio que los clientes se inactiven en vez de eliminarse, para conservar el historial. Se agrego la columna Activo a la tabla Clientes en el script SQL y la propiedad Activo a la clase Cliente. Tambien se agrego la regla 11 al README: un cliente solo se puede inactivar si no tiene una reserva Activa, y un cliente inactivo no puede hacer reservas.
