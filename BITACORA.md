@@ -63,3 +63,7 @@ Se agrego el paquete Microsoft.Data.SqlClient a la capa Datos y se creo la clase
 ## 05/12/2026 07:57 PM
 
 Se creo la clase VehiculoDatos en la carpeta ConexionesCambiosDB de la capa Datos, con su primer metodo ObtenerTodos, que lee los vehiculos activos de la base de datos.
+
+## 05/12/2026 08:10 PM
+
+Se agrego el metodo ObtenerPorId a la clase VehiculoDatos, que busca un vehiculo por su id usando un parametro SQL. No filtra por Activo, para poder encontrar vehiculos inactivos desde reservas antiguas.
