@@ -87,6 +87,46 @@ public class VehiculoDatos
         vehiculo.IdVehiculo = (int)comando.ExecuteScalar();
     }
 
+    public void EditarVehiculo(Vehiculo vehiculo)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"UPDATE Vehiculos
+                       SET Placa = @Placa,
+                           Marca = @Marca,
+                           Modelo = @Modelo,
+                           PrecioPorDia = @PrecioPorDia,
+                           Estado = @Estado,
+                           CaballosFuerza = @CaballosFuerza,
+                           Tiene4x4 = @Tiene4x4
+                       WHERE IdVehiculo = @IdVehiculo";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdVehiculo", vehiculo.IdVehiculo);
+        comando.Parameters.AddWithValue("@Placa", vehiculo.Placa);
+        comando.Parameters.AddWithValue("@Marca", vehiculo.Marca);
+        comando.Parameters.AddWithValue("@Modelo", vehiculo.Modelo);
+        comando.Parameters.AddWithValue("@PrecioPorDia", vehiculo.PrecioPorDia);
+        comando.Parameters.AddWithValue("@Estado", vehiculo.Estado.ToString());
+
+        switch (vehiculo)
+        {
+            case AutoDeportivo auto:
+                comando.Parameters.AddWithValue("@CaballosFuerza", auto.CaballosFuerza);
+                comando.Parameters.AddWithValue("@Tiene4x4", DBNull.Value);
+                break;
+            case Jeepeta jeepeta:
+                comando.Parameters.AddWithValue("@CaballosFuerza", DBNull.Value);
+                comando.Parameters.AddWithValue("@Tiene4x4", jeepeta.Tiene4x4);
+                break;
+            default:
+                throw new ArgumentException("Tipo de vehiculo no soportado.");
+        }
+
+        comando.ExecuteNonQuery();
+    }
+
     private Vehiculo ConvertirAVehiculo(SqlDataReader lector)
     {
         Vehiculo vehiculo = (string)lector["Tipo"] switch
