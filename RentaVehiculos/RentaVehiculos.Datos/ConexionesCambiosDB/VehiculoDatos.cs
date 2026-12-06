@@ -127,6 +127,21 @@ public class VehiculoDatos
         comando.ExecuteNonQuery();
     }
 
+    public void InactivarVehiculo(int idVehiculo)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"UPDATE Vehiculos
+                       SET Activo = 0
+                       WHERE IdVehiculo = @IdVehiculo";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdVehiculo", idVehiculo);
+
+        comando.ExecuteNonQuery();
+    }
+
     private Vehiculo ConvertirAVehiculo(SqlDataReader lector)
     {
         Vehiculo vehiculo = (string)lector["Tipo"] switch
