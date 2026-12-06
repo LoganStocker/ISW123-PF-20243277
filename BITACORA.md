@@ -83,3 +83,7 @@ Se agrego el metodo InactivarVehiculo a la clase VehiculoDatos, que marca el veh
 ## 06/12/2026 06:35 PM
 
 Se decidio que los clientes se inactiven en vez de eliminarse, para conservar el historial. Se agrego la columna Activo a la tabla Clientes en el script SQL y la propiedad Activo a la clase Cliente. Tambien se agrego la regla 11 al README: un cliente solo se puede inactivar si no tiene una reserva Activa, y un cliente inactivo no puede hacer reservas.
+
+## 06/12/2026 06:43 PM
+
+Se creo la clase ClienteDatos en la carpeta ConexionesCambiosDB de la capa Datos, con su primer metodo ObtenerClientes, que lee solo los clientes activos de la base de datos.
