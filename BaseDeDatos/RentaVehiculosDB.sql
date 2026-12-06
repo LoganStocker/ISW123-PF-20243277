@@ -33,6 +33,7 @@ CREATE TABLE Clientes (
     Licencia             NVARCHAR(20)  NOT NULL UNIQUE,
     VencimientoCedula    DATE NOT NULL,
     VencimientoLicencia  DATE NOT NULL,
+    Activo               BIT NOT NULL DEFAULT 1,
     CONSTRAINT CK_Clientes_Cedula CHECK (LEN(Cedula) = 11 AND Cedula NOT LIKE '%[^0-9]%'),
     CONSTRAINT CK_Clientes_Licencia CHECK (
         Licencia LIKE '[A-Za-z][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')

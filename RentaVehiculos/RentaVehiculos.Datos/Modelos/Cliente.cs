@@ -45,4 +45,6 @@ public class Cliente
 
     public DateTime VencimientoCedula { get; set; }
     public DateTime VencimientoLicencia { get; set; }
+
+    public bool Activo { get; set; } = true;
 }
