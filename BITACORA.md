@@ -71,3 +71,7 @@ Se agrego el metodo ObtenerPorId a la clase VehiculoDatos, que busca un vehiculo
 ## 05/12/2026 08:53 PM
 
 Se renombraron los metodos de VehiculoDatos a ObtenerVehiculos y ObtenerVehiculoPorId, y se agrego el metodo AgregarVehiculo, que guarda el vehiculo y le asigna el id generado.
+
+## 06/12/2026 06:04 PM
+
+Se agrego el metodo EditarVehiculo a la clase VehiculoDatos, que actualiza la placa, la marca, el modelo, el precio por dia, el estado y los datos propios del tipo (caballos de fuerza o 4x4) de un vehiculo existente. No modifica el tipo ni el estado activo del vehiculo.
