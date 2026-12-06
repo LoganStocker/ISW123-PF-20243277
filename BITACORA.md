@@ -75,3 +75,7 @@ Se renombraron los metodos de VehiculoDatos a ObtenerVehiculos y ObtenerVehiculo
 ## 06/12/2026 06:04 PM
 
 Se agrego el metodo EditarVehiculo a la clase VehiculoDatos, que actualiza la placa, la marca, el modelo, el precio por dia, el estado y los datos propios del tipo (caballos de fuerza o 4x4) de un vehiculo existente. No modifica el tipo ni el estado activo del vehiculo.
+
+## 06/12/2026 06:19 PM
+
+Se agrego el metodo InactivarVehiculo a la clase VehiculoDatos, que marca el vehiculo como inactivo sin borrar la fila, para conservar el historial de reservas. Con esto queda completa la clase VehiculoDatos.
