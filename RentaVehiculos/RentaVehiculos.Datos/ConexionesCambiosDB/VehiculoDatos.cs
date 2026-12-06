@@ -5,7 +5,7 @@ namespace RentaVehiculos.Datos.ConexionesCambiosDB;
 
 public class VehiculoDatos
 {
-    public List<Vehiculo> ObtenerTodos()
+    public List<Vehiculo> ObtenerVehiculos()
     {
         var lista = new List<Vehiculo>();
 
@@ -26,7 +26,7 @@ public class VehiculoDatos
         return lista;
     }
 
-    public Vehiculo? ObtenerPorId(int idVehiculo)
+    public Vehiculo? ObtenerVehiculoPorId(int idVehiculo)
     {
         using var conexion = ConexionBD.CrearConexion();
         conexion.Open();
@@ -45,6 +45,46 @@ public class VehiculoDatos
             return ConvertirAVehiculo(lector);
 
         return null;
+    }
+
+    public void AgregarVehiculo(Vehiculo vehiculo)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"INSERT INTO Vehiculos
+                           (Placa, Marca, Modelo, Tipo, PrecioPorDia, Estado,
+                            CaballosFuerza, Tiene4x4, Activo)
+                       OUTPUT INSERTED.IdVehiculo
+                       VALUES
+                           (@Placa, @Marca, @Modelo, @Tipo, @PrecioPorDia, @Estado,
+                            @CaballosFuerza, @Tiene4x4, @Activo)";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@Placa", vehiculo.Placa);
+        comando.Parameters.AddWithValue("@Marca", vehiculo.Marca);
+        comando.Parameters.AddWithValue("@Modelo", vehiculo.Modelo);
+        comando.Parameters.AddWithValue("@PrecioPorDia", vehiculo.PrecioPorDia);
+        comando.Parameters.AddWithValue("@Estado", vehiculo.Estado.ToString());
+        comando.Parameters.AddWithValue("@Activo", vehiculo.Activo);
+
+        switch (vehiculo)
+        {
+            case AutoDeportivo auto:
+                comando.Parameters.AddWithValue("@Tipo", "AutoDeportivo");
+                comando.Parameters.AddWithValue("@CaballosFuerza", auto.CaballosFuerza);
+                comando.Parameters.AddWithValue("@Tiene4x4", DBNull.Value);
+                break;
+            case Jeepeta jeepeta:
+                comando.Parameters.AddWithValue("@Tipo", "Jeepeta");
+                comando.Parameters.AddWithValue("@CaballosFuerza", DBNull.Value);
+                comando.Parameters.AddWithValue("@Tiene4x4", jeepeta.Tiene4x4);
+                break;
+            default:
+                throw new ArgumentException("Tipo de vehiculo no soportado.");
+        }
+
+        vehiculo.IdVehiculo = (int)comando.ExecuteScalar();
     }
 
     private Vehiculo ConvertirAVehiculo(SqlDataReader lector)
