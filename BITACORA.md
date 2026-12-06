@@ -67,3 +67,7 @@ Se creo la clase VehiculoDatos en la carpeta ConexionesCambiosDB de la capa Dato
 ## 05/12/2026 08:10 PM
 
 Se agrego el metodo ObtenerPorId a la clase VehiculoDatos, que busca un vehiculo por su id usando un parametro SQL. No filtra por Activo, para poder encontrar vehiculos inactivos desde reservas antiguas.
+
+## 05/12/2026 08:53 PM
+
+Se renombraron los metodos de VehiculoDatos a ObtenerVehiculos y ObtenerVehiculoPorId, y se agrego el metodo AgregarVehiculo, que guarda el vehiculo y le asigna el id generado.
