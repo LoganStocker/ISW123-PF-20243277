@@ -26,6 +26,27 @@ public class VehiculoDatos
         return lista;
     }
 
+    public Vehiculo? ObtenerPorId(int idVehiculo)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT IdVehiculo, Placa, Marca, Modelo, Tipo, PrecioPorDia,
+                              Estado, CaballosFuerza, Tiene4x4, Activo
+                       FROM Vehiculos
+                       WHERE IdVehiculo = @IdVehiculo";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdVehiculo", idVehiculo);
+
+        using var lector = comando.ExecuteReader();
+
+        if (lector.Read())
+            return ConvertirAVehiculo(lector);
+
+        return null;
+    }
+
     private Vehiculo ConvertirAVehiculo(SqlDataReader lector)
     {
         Vehiculo vehiculo = (string)lector["Tipo"] switch
