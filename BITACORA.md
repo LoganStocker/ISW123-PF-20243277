@@ -91,3 +91,7 @@ Se creo la clase ClienteDatos en la carpeta ConexionesCambiosDB de la capa Datos
 ## 07/12/2026 09:16 PM
 
 Se agrego el metodo ObtenerClientePorId a la clase ClienteDatos, que busca un cliente por su id usando un parametro SQL. No filtra por Activo, para conservar el historial y poder encontrar clientes inactivos desde reservas antiguas.
+
+## 07/12/2026 09:25 PM
+
+Se agrego el metodo AgregarCliente a la clase ClienteDatos, que guarda el cliente y le asigna el id generado. Las validaciones de documentos vencidos y duplicados quedan para la capa Negocio.
