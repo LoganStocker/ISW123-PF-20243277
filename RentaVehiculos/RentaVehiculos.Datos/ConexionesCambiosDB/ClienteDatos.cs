@@ -71,6 +71,60 @@ public class ClienteDatos
         cliente.IdCliente = (int)comando.ExecuteScalar();
     }
 
+    public void EditarCliente(Cliente cliente)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"UPDATE Clientes
+                       SET Nombre = @Nombre,
+                           Cedula = @Cedula,
+                           Licencia = @Licencia,
+                           VencimientoCedula = @VencimientoCedula,
+                           VencimientoLicencia = @VencimientoLicencia
+                       WHERE IdCliente = @IdCliente";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdCliente", cliente.IdCliente);
+        comando.Parameters.AddWithValue("@Nombre", cliente.Nombre);
+        comando.Parameters.AddWithValue("@Cedula", cliente.Cedula);
+        comando.Parameters.AddWithValue("@Licencia", cliente.Licencia);
+        comando.Parameters.AddWithValue("@VencimientoCedula", cliente.VencimientoCedula);
+        comando.Parameters.AddWithValue("@VencimientoLicencia", cliente.VencimientoLicencia);
+
+        comando.ExecuteNonQuery();
+    }
+
+    public void InactivarCliente(int idCliente)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"UPDATE Clientes
+                       SET Activo = 0
+                       WHERE IdCliente = @IdCliente";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdCliente", idCliente);
+
+        comando.ExecuteNonQuery();
+    }
+
+    public void ReactivarCliente(int idCliente)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"UPDATE Clientes
+                       SET Activo = 1
+                       WHERE IdCliente = @IdCliente";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdCliente", idCliente);
+
+        comando.ExecuteNonQuery();
+    }
+
     private Cliente ConvertirACliente(SqlDataReader lector)
     {
         return new Cliente

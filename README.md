@@ -20,7 +20,7 @@ Dentro de esa misma idea, el sistema tambien evita otros dos problemas: el diner
 8. Al editar una reserva activa o el precio de un vehiculo, se recalculan dias, total y deposito de las reservas activas afectadas. Las reservas devueltas y canceladas no cambian.
 9. El tipo de un vehiculo no se puede cambiar. Su estado solo cambia entre Disponible y Mantenimiento, y no si tiene una reserva activa. Un vehiculo se puede eliminar solo si no tiene una reserva activa; eliminarlo solo lo deja inactivo y conserva el historial de sus reservas y pagos. Un vehiculo eliminado no se vuelve a usar.
 10. Solo una reserva Activa se puede editar, cancelar o devolver. Las reservas Devueltas y Canceladas no se modifican.
-11. Un cliente solo se puede inactivar si no tiene una reserva Activa. Un cliente inactivo no puede hacer reservas. Los clientes no se eliminan, solo se inactivan, para conservar el historial.
+11. Un cliente solo se puede inactivar si no tiene una reserva Activa. Un cliente inactivo no puede hacer reservas. Los clientes no se eliminan, solo se inactivan, para conservar el historial, y un cliente inactivo se puede reactivar.
 
 ## Como usarlo
 
