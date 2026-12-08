@@ -47,6 +47,30 @@ public class ClienteDatos
         return null;
     }
 
+    public void AgregarCliente(Cliente cliente)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"INSERT INTO Clientes
+                           (Nombre, Cedula, Licencia, VencimientoCedula,
+                            VencimientoLicencia, Activo)
+                       OUTPUT INSERTED.IdCliente
+                       VALUES
+                           (@Nombre, @Cedula, @Licencia, @VencimientoCedula,
+                            @VencimientoLicencia, @Activo)";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@Nombre", cliente.Nombre);
+        comando.Parameters.AddWithValue("@Cedula", cliente.Cedula);
+        comando.Parameters.AddWithValue("@Licencia", cliente.Licencia);
+        comando.Parameters.AddWithValue("@VencimientoCedula", cliente.VencimientoCedula);
+        comando.Parameters.AddWithValue("@VencimientoLicencia", cliente.VencimientoLicencia);
+        comando.Parameters.AddWithValue("@Activo", cliente.Activo);
+
+        cliente.IdCliente = (int)comando.ExecuteScalar();
+    }
+
     private Cliente ConvertirACliente(SqlDataReader lector)
     {
         return new Cliente
