@@ -87,3 +87,7 @@ Se decidio que los clientes se inactiven en vez de eliminarse, para conservar el
 ## 06/12/2026 06:43 PM
 
 Se creo la clase ClienteDatos en la carpeta ConexionesCambiosDB de la capa Datos, con su primer metodo ObtenerClientes, que lee solo los clientes activos de la base de datos.
+
+## 07/12/2026 09:16 PM
+
+Se agrego el metodo ObtenerClientePorId a la clase ClienteDatos, que busca un cliente por su id usando un parametro SQL. No filtra por Activo, para conservar el historial y poder encontrar clientes inactivos desde reservas antiguas.
