@@ -26,6 +26,27 @@ public class ClienteDatos
         return lista;
     }
 
+    public Cliente? ObtenerClientePorId(int idCliente)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT IdCliente, Nombre, Cedula, Licencia,
+                              VencimientoCedula, VencimientoLicencia, Activo
+                       FROM Clientes
+                       WHERE IdCliente = @IdCliente";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@IdCliente", idCliente);
+
+        using var lector = comando.ExecuteReader();
+
+        if (lector.Read())
+            return ConvertirACliente(lector);
+
+        return null;
+    }
+
     private Cliente ConvertirACliente(SqlDataReader lector)
     {
         return new Cliente
