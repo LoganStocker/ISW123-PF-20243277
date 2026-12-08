@@ -95,3 +95,7 @@ Se agrego el metodo ObtenerClientePorId a la clase ClienteDatos, que busca un cl
 ## 07/12/2026 09:25 PM
 
 Se agrego el metodo AgregarCliente a la clase ClienteDatos, que guarda el cliente y le asigna el id generado. Las validaciones de documentos vencidos y duplicados quedan para la capa Negocio.
+
+## 07/12/2026 10:31 PM
+
+Se agregaron los metodos EditarCliente, InactivarCliente y ReactivarCliente a la clase ClienteDatos. EditarCliente no modifica la columna Activo, que solo cambia al inactivar o reactivar. Con esto queda completa la clase ClienteDatos. Tambien se actualizo la regla 11 del README para incluir la reactivacion.
