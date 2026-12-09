@@ -139,3 +139,7 @@ Se creo la clase ReservaServicio en la capa Negocio, con los metodos CrearReserv
 ## 09/12/2026 07:43 PM
 
 Se creo la clase UsuarioServicio en la capa Negocio, con el metodo IniciarSesion, que valida que el usuario y la clave no esten vacios y usa ValidarLogin de UsuarioDatos. Tambien se creo la carpeta Utilidades con la clase Filtros, que tiene el metodo generico Filtrar<T> y recibe la condicion como un delegado Func<T, bool>, y la clase Extensiones, con los metodos de extension AFormatoMoneda, que da formato de moneda con la cultura es-DO, y ContieneSinMayusculas, que busca un texto sin distinguir mayusculas. Ademas se agrego a ReservaServicio el metodo ContarReservasPorEstado, que devuelve un Dictionary con la cantidad de reservas de cada estado.
+
+## 09/12/2026 07:56 PM
+
+Se creo la clase ReporteServicio en la capa Negocio, con el metodo GenerarReporteFlota, que arma el reporte con un StringBuilder y lee las columnas por reflection desde el atributo ColumnaAtributo de Vehiculo, ordenadas por su orden. La busqueda por placa, marca o modelo no distingue mayusculas y los montos usan el formato es-DO. Tambien se crearon los metodos GenerarReporteReservas y GenerarReporteReservasAsync. Este ultimo usa async/await con un CancellationToken para que el reporte se pueda cancelar sin congelar la ventana. Ademas se agrego a ClienteServicio el metodo BuscarClientes, que busca por nombre o cedula sin distinguir mayusculas.
