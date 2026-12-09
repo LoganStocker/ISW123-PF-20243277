@@ -123,3 +123,7 @@ La capa Datos quedo completa, con ConexionBD y las clases VehiculoDatos, Cliente
 ## 08/12/2026 09:16 PM
 
 Se crearon las clases ReglasNegocio y VehiculoServicio en la capa Negocio, con los metodos ObtenerFlota, AgregarVehiculo, EditarVehiculo, CambiarEstadoVehiculo e InactivarVehiculo, que aplican la regla 9. Se decidio que un vehiculo inactivo no se puede editar y se actualizo la regla 9 del README. Tambien se corrigio EditarVehiculo para que guarde primero los demas datos y despues cambie el precio, y asi un error al guardar no deje el precio, los totales y los depositos cambiados a medias.
+
+## 08/12/2026 09:29 PM
+
+Se unieron las capas en una sola solucion, RentaVehiculos.slnx, con los proyectos RentaVehiculos.Datos y RentaVehiculos.Negocio. Se eliminaron las dos soluciones separadas, RentaVehiculos.Datos.slnx y RentaVehiculos.Negocio.slnx. Las referencias entre capas no cambiaron: Negocio sigue referenciando a Datos y Datos no referencia a Negocio.
