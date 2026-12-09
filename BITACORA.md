@@ -103,3 +103,7 @@ Se agregaron los metodos EditarCliente, InactivarCliente y ReactivarCliente a la
 ## 08/12/2026 08:23 PM
 
 Se creo la clase ReservaDatos en la carpeta ConexionesCambiosDB de la capa Datos, con sus dos primeros metodos, ObtenerReservas y ObtenerReservaPorId, que leen todas las reservas sin filtrar por estado para conservar el historial.
+
+## 08/12/2026 08:34 PM
+
+Se agregaron a la clase ReservaDatos los metodos AgregarReserva, EditarReserva, CancelarReserva y RegistrarDevolucion, todos con transaccion (BeginTransaction, Commit y Rollback) porque cada uno modifica varias tablas a la vez.
