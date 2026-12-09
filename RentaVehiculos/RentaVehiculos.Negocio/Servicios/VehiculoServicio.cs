@@ -43,8 +43,14 @@ public class VehiculoServicio
 
         decimal precioNuevo = vehiculo.PrecioPorDia;
         vehiculo.PrecioPorDia = existente.PrecioPorDia;
-        _vehiculoDatos.EditarVehiculo(vehiculo);
-        vehiculo.PrecioPorDia = precioNuevo;
+        try
+        {
+            _vehiculoDatos.EditarVehiculo(vehiculo);
+        }
+        finally
+        {
+            vehiculo.PrecioPorDia = precioNuevo;
+        }
 
         if (precioNuevo != existente.PrecioPorDia)
             _reservaDatos.CambiarPrecioVehiculo(
