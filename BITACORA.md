@@ -115,3 +115,7 @@ Se agrego el metodo CambiarPrecioVehiculo a la clase ReservaDatos, que cambia el
 ## 08/12/2026 09:06 PM
 
 Se agregaron el metodo ExistePlaca a la clase VehiculoDatos y los metodos ExisteCedula y ExisteLicencia a la clase ClienteDatos. Cuentan tambien los registros inactivos y usan un id excluido para poder editar un registro sin que choque consigo mismo. Con esto queda completa la capa Datos.
+
+## 08/12/2026 09:10 PM
+
+La capa Datos quedo completa, con ConexionBD y las clases VehiculoDatos, ClienteDatos, ReservaDatos, DepositoDatos, PagoDatos y UsuarioDatos. Se creo la solucion RentaVehiculos.Negocio con su proyecto de biblioteca de clases y su referencia a la capa Datos.
