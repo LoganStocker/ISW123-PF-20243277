@@ -122,6 +122,21 @@ public class ReservaServicio
         OnReservaCambiada(idReserva, "Devuelta");
     }
 
+    public Dictionary<EstadoReserva, int> ContarReservasPorEstado()
+    {
+        var conteo = new Dictionary<EstadoReserva, int>();
+
+        foreach (var reserva in _reservaDatos.ObtenerReservas())
+        {
+            if (conteo.ContainsKey(reserva.Estado))
+                conteo[reserva.Estado]++;
+            else
+                conteo[reserva.Estado] = 1;
+        }
+
+        return conteo;
+    }
+
     private static decimal CalcularTotal(decimal precioPorDia, int dias)
     {
         return precioPorDia * dias;
