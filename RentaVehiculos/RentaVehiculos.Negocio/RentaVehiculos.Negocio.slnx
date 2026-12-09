@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="../RentaVehiculos.Datos/RentaVehiculos.Datos.csproj" />
-  <Project Path="RentaVehiculos.Negocio.csproj" />
-</Solution>
