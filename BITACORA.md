@@ -119,3 +119,7 @@ Se agregaron el metodo ExistePlaca a la clase VehiculoDatos y los metodos Existe
 ## 08/12/2026 09:10 PM
 
 La capa Datos quedo completa, con ConexionBD y las clases VehiculoDatos, ClienteDatos, ReservaDatos, DepositoDatos, PagoDatos y UsuarioDatos. Se creo la solucion RentaVehiculos.Negocio con su proyecto de biblioteca de clases y su referencia a la capa Datos.
+
+## 08/12/2026 09:16 PM
+
+Se crearon las clases ReglasNegocio y VehiculoServicio en la capa Negocio, con los metodos ObtenerFlota, AgregarVehiculo, EditarVehiculo, CambiarEstadoVehiculo e InactivarVehiculo, que aplican la regla 9. Se decidio que un vehiculo inactivo no se puede editar y se actualizo la regla 9 del README. Tambien se corrigio EditarVehiculo para que guarde primero los demas datos y despues cambie el precio, y asi un error al guardar no deje el precio, los totales y los depositos cambiados a medias.
