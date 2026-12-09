@@ -1,5 +1,6 @@
 using RentaVehiculos.Datos.ConexionesCambiosDB;
 using RentaVehiculos.Datos.Modelos;
+using RentaVehiculos.Negocio.Utilidades;
 
 namespace RentaVehiculos.Negocio.Servicios;
 
@@ -11,6 +12,13 @@ public class ClienteServicio
     public List<Cliente> ObtenerClientes()
     {
         return _clienteDatos.ObtenerClientes();
+    }
+
+    public List<Cliente> BuscarClientes(string texto)
+    {
+        return Filtros.Filtrar(_clienteDatos.ObtenerClientes(), c =>
+            c.Nombre.ContieneSinMayusculas(texto) ||
+            c.Cedula.ContieneSinMayusculas(texto));
     }
 
     public void AgregarCliente(Cliente cliente)
