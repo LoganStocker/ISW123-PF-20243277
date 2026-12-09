@@ -246,6 +246,51 @@ public class ReservaDatos
         }
     }
 
+    public void CambiarPrecioVehiculo(int idVehiculo, decimal nuevoPrecio, decimal porcentajeDeposito)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+        using var transaccion = conexion.BeginTransaction();
+
+        try
+        {
+            string sqlVehiculo = @"UPDATE Vehiculos SET PrecioPorDia = @Precio
+                                   WHERE IdVehiculo = @IdVehiculo";
+
+            using var comandoVehiculo = new SqlCommand(sqlVehiculo, conexion, transaccion);
+            comandoVehiculo.Parameters.AddWithValue("@Precio", nuevoPrecio);
+            comandoVehiculo.Parameters.AddWithValue("@IdVehiculo", idVehiculo);
+            comandoVehiculo.ExecuteNonQuery();
+
+            string sqlReservas = @"UPDATE Reservas SET Total = Dias * @Precio
+                                   WHERE IdVehiculo = @IdVehiculo AND Estado = @Estado";
+
+            using var comandoReservas = new SqlCommand(sqlReservas, conexion, transaccion);
+            comandoReservas.Parameters.AddWithValue("@Precio", nuevoPrecio);
+            comandoReservas.Parameters.AddWithValue("@IdVehiculo", idVehiculo);
+            comandoReservas.Parameters.AddWithValue("@Estado", EstadoReserva.Activa.ToString());
+            comandoReservas.ExecuteNonQuery();
+
+            string sqlDepositos = @"UPDATE d SET d.Monto = ROUND(r.Total * @Porcentaje, 2)
+                                    FROM Depositos d
+                                    INNER JOIN Reservas r ON r.IdReserva = d.IdReserva
+                                    WHERE r.IdVehiculo = @IdVehiculo AND r.Estado = @Estado";
+
+            using var comandoDepositos = new SqlCommand(sqlDepositos, conexion, transaccion);
+            comandoDepositos.Parameters.AddWithValue("@Porcentaje", porcentajeDeposito);
+            comandoDepositos.Parameters.AddWithValue("@IdVehiculo", idVehiculo);
+            comandoDepositos.Parameters.AddWithValue("@Estado", EstadoReserva.Activa.ToString());
+            comandoDepositos.ExecuteNonQuery();
+
+            transaccion.Commit();
+        }
+        catch
+        {
+            transaccion.Rollback();
+            throw;
+        }
+    }
+
     private Reserva ConvertirAReserva(SqlDataReader lector)
     {
         DateTime? fechaDevolucion =
