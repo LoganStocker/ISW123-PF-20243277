@@ -99,3 +99,7 @@ Se agrego el metodo AgregarCliente a la clase ClienteDatos, que guarda el client
 ## 07/12/2026 10:31 PM
 
 Se agregaron los metodos EditarCliente, InactivarCliente y ReactivarCliente a la clase ClienteDatos. EditarCliente no modifica la columna Activo, que solo cambia al inactivar o reactivar. Con esto queda completa la clase ClienteDatos. Tambien se actualizo la regla 11 del README para incluir la reactivacion.
+
+## 08/12/2026 08:23 PM
+
+Se creo la clase ReservaDatos en la carpeta ConexionesCambiosDB de la capa Datos, con sus dos primeros metodos, ObtenerReservas y ObtenerReservaPorId, que leen todas las reservas sin filtrar por estado para conservar el historial.
