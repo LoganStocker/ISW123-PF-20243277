@@ -135,3 +135,7 @@ Se creo la clase ClienteServicio en la capa Negocio, con los metodos ObtenerClie
 ## 08/12/2026 09:45 PM
 
 Se creo la clase ReservaServicio en la capa Negocio, con los metodos CrearReserva, EditarReserva, CancelarReserva y RegistrarDevolucion. Tambien se creo el evento propio ReservaCambiada, de tipo EventHandler<ReservaEventArgs>, y la clase ReservaEventArgs. En la devolucion, los dias de retraso se cuentan desde la fecha fin pactada y el recargo es los dias de retraso por el precio por dia mas el 20 %. Del deposito se devuelve lo que queda despues de descontar el recargo, y nunca menos de 0. Los pagos Alquiler y Recargo se arman en Negocio: el deposito se trata como garantia y no como adelanto, el Alquiler se cobra por el total al devolver y el Recargo es solo la parte que supera el deposito.
+
+## 09/12/2026 07:43 PM
+
+Se creo la clase UsuarioServicio en la capa Negocio, con el metodo IniciarSesion, que valida que el usuario y la clave no esten vacios y usa ValidarLogin de UsuarioDatos. Tambien se creo la carpeta Utilidades con la clase Filtros, que tiene el metodo generico Filtrar<T> y recibe la condicion como un delegado Func<T, bool>, y la clase Extensiones, con los metodos de extension AFormatoMoneda, que da formato de moneda con la cultura es-DO, y ContieneSinMayusculas, que busca un texto sin distinguir mayusculas. Ademas se agrego a ReservaServicio el metodo ContarReservasPorEstado, que devuelve un Dictionary con la cantidad de reservas de cada estado.
