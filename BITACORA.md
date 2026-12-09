@@ -107,3 +107,7 @@ Se creo la clase ReservaDatos en la carpeta ConexionesCambiosDB de la capa Datos
 ## 08/12/2026 08:34 PM
 
 Se agregaron a la clase ReservaDatos los metodos AgregarReserva, EditarReserva, CancelarReserva y RegistrarDevolucion, todos con transaccion (BeginTransaction, Commit y Rollback) porque cada uno modifica varias tablas a la vez.
+
+## 08/12/2026 08:52 PM
+
+Se agrego el metodo CambiarPrecioVehiculo a la clase ReservaDatos, que cambia el precio del vehiculo y recalcula el total y el deposito de sus reservas activas en una transaccion. Tambien se crearon las clases DepositoDatos, PagoDatos y UsuarioDatos, con una consulta cada una.
