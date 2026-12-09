@@ -125,6 +125,36 @@ public class ClienteDatos
         comando.ExecuteNonQuery();
     }
 
+    public bool ExisteCedula(string cedula, int idExcluido)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT COUNT(*) FROM Clientes
+                       WHERE Cedula = @Cedula AND IdCliente <> @IdExcluido";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@Cedula", cedula);
+        comando.Parameters.AddWithValue("@IdExcluido", idExcluido);
+
+        return (int)comando.ExecuteScalar() > 0;
+    }
+
+    public bool ExisteLicencia(string licencia, int idExcluido)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT COUNT(*) FROM Clientes
+                       WHERE Licencia = @Licencia AND IdCliente <> @IdExcluido";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@Licencia", licencia);
+        comando.Parameters.AddWithValue("@IdExcluido", idExcluido);
+
+        return (int)comando.ExecuteScalar() > 0;
+    }
+
     private Cliente ConvertirACliente(SqlDataReader lector)
     {
         return new Cliente

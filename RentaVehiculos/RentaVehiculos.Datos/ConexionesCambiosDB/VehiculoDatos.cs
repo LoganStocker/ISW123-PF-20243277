@@ -142,6 +142,21 @@ public class VehiculoDatos
         comando.ExecuteNonQuery();
     }
 
+    public bool ExistePlaca(string placa, int idExcluido)
+    {
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT COUNT(*) FROM Vehiculos
+                       WHERE Placa = @Placa AND IdVehiculo <> @IdExcluido";
+
+        using var comando = new SqlCommand(sql, conexion);
+        comando.Parameters.AddWithValue("@Placa", placa);
+        comando.Parameters.AddWithValue("@IdExcluido", idExcluido);
+
+        return (int)comando.ExecuteScalar() > 0;
+    }
+
     private Vehiculo ConvertirAVehiculo(SqlDataReader lector)
     {
         Vehiculo vehiculo = (string)lector["Tipo"] switch
