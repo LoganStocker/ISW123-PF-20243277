@@ -131,3 +131,7 @@ Se unieron las capas en una sola solucion, RentaVehiculos.slnx, con los proyecto
 ## 08/12/2026 09:32 PM
 
 Se creo la clase ClienteServicio en la capa Negocio, con los metodos ObtenerClientes, AgregarCliente, EditarCliente, InactivarCliente y ReactivarCliente, que aplican la regla 4 de documentos vigentes y la regla 11. Se decidio que un cliente inactivo no se puede editar y se actualizo la regla 11 del README. Tambien se corrigio EditarVehiculo con un try/finally para que el objeto no quede con el precio anterior si falla el guardado.
+
+## 08/12/2026 09:45 PM
+
+Se creo la clase ReservaServicio en la capa Negocio, con los metodos CrearReserva, EditarReserva, CancelarReserva y RegistrarDevolucion. Tambien se creo el evento propio ReservaCambiada, de tipo EventHandler<ReservaEventArgs>, y la clase ReservaEventArgs. En la devolucion, los dias de retraso se cuentan desde la fecha fin pactada y el recargo es los dias de retraso por el precio por dia mas el 20 %. Del deposito se devuelve lo que queda despues de descontar el recargo, y nunca menos de 0. Los pagos Alquiler y Recargo se arman en Negocio: el deposito se trata como garantia y no como adelanto, el Alquiler se cobra por el total al devolver y el Recargo es solo la parte que supera el deposito.
