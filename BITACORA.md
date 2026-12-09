@@ -127,3 +127,7 @@ Se crearon las clases ReglasNegocio y VehiculoServicio en la capa Negocio, con l
 ## 08/12/2026 09:29 PM
 
 Se unieron las capas en una sola solucion, RentaVehiculos.slnx, con los proyectos RentaVehiculos.Datos y RentaVehiculos.Negocio. Se eliminaron las dos soluciones separadas, RentaVehiculos.Datos.slnx y RentaVehiculos.Negocio.slnx. Las referencias entre capas no cambiaron: Negocio sigue referenciando a Datos y Datos no referencia a Negocio.
+
+## 08/12/2026 09:32 PM
+
+Se creo la clase ClienteServicio en la capa Negocio, con los metodos ObtenerClientes, AgregarCliente, EditarCliente, InactivarCliente y ReactivarCliente, que aplican la regla 4 de documentos vigentes y la regla 11. Se decidio que un cliente inactivo no se puede editar y se actualizo la regla 11 del README. Tambien se corrigio EditarVehiculo con un try/finally para que el objeto no quede con el precio anterior si falla el guardado.
