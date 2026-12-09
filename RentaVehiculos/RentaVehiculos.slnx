@@ -1,4 +1,9 @@
 <Solution>
+  <Folder Name="/README Y BITACORA/">
+    <File Path="../.gitignore" />
+    <File Path="../BITACORA.md" />
+    <File Path="../README.md" />
+  </Folder>
   <Project Path="RentaVehiculos.Datos/RentaVehiculos.Datos.csproj" />
   <Project Path="RentaVehiculos.Negocio/RentaVehiculos.Negocio.csproj" />
 </Solution>
