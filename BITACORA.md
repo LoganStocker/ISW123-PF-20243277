@@ -143,3 +143,7 @@ Se creo la clase UsuarioServicio en la capa Negocio, con el metodo IniciarSesion
 ## 09/12/2026 07:56 PM
 
 Se creo la clase ReporteServicio en la capa Negocio, con el metodo GenerarReporteFlota, que arma el reporte con un StringBuilder y lee las columnas por reflection desde el atributo ColumnaAtributo de Vehiculo, ordenadas por su orden. La busqueda por placa, marca o modelo no distingue mayusculas y los montos usan el formato es-DO. Tambien se crearon los metodos GenerarReporteReservas y GenerarReporteReservasAsync. Este ultimo usa async/await con un CancellationToken para que el reporte se pueda cancelar sin congelar la ventana. Ademas se agrego a ClienteServicio el metodo BuscarClientes, que busca por nombre o cedula sin distinguir mayusculas.
+
+## 09/12/2026 08:05 PM
+
+Se creo el proyecto RentaVehiculos.Presentacion en Windows Forms dentro de la misma solucion RentaVehiculos.slnx, con net9.0-windows igual que las otras capas. Tiene referencia solo a RentaVehiculos.Negocio y no a RentaVehiculos.Datos. Se decidio que los controles de los formularios se crean en el disenador, dentro de InitializeComponent en el archivo Designer.cs, y no por codigo, para que se vean en la vista de diseno de Visual Studio.
