@@ -159,3 +159,7 @@ Se creo el formulario FrmFlota con la tabla de la flota y los botones Agregar, E
 ## 09/12/2026 08:52 PM
 
 En FrmFlota el estado ahora solo se lee al agregar un vehiculo, para que un vehiculo Rentado se pueda editar. Al editar se conserva el estado que tiene en la base de datos.
+
+## 10/12/2026 07:37 PM
+
+Se agrego el metodo ObtenerClientesInactivos en ClienteDatos y en ClienteServicio, para poder ver los clientes inactivos y reactivarlos segun la regla 11. Tambien se creo el formulario FrmClientes con la tabla de clientes y los botones Agregar, Editar, Inactivar, Reactivar y Limpiar, todos creados en el disenador. Tiene una busqueda por nombre o cedula que no distingue mayusculas y una casilla Ver inactivos, que muestra los clientes inactivos y activa solo el boton Reactivar. Ademas, el boton Clientes del menu ya abre el formulario.
