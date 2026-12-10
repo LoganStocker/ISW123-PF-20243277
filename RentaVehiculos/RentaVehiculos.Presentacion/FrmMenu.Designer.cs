@@ -43,6 +43,7 @@ partial class FrmMenu
         btnFlota.TabIndex = 0;
         btnFlota.Text = "Flota";
         btnFlota.UseVisualStyleBackColor = true;
+        this.btnFlota.Click += new EventHandler(this.btnFlota_Click);
         //
         // btnClientes
         //

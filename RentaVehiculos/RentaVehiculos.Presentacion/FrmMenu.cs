@@ -7,6 +7,12 @@ public partial class FrmMenu : Form
         InitializeComponent();
     }
 
+    private void btnFlota_Click(object sender, EventArgs e)
+    {
+        using var formulario = new FrmFlota();
+        formulario.ShowDialog();
+    }
+
     private void btnCerrarSesion_Click(object sender, EventArgs e)
     {
         Close();
