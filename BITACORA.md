@@ -151,3 +151,7 @@ Se creo el proyecto RentaVehiculos.Presentacion en Windows Forms dentro de la mi
 ## 09/12/2026 08:30 PM
 
 Se renombro Form1 a FrmLogin y se le agregaron en el disenador los controles de usuario, clave y el boton Iniciar sesion. El inicio de sesion se hace a traves de UsuarioServicio y muestra mensajes si el usuario o la clave estan vacios o son incorrectos, si hay un error de base de datos o si ocurre un error inesperado. Tambien se creo FrmMenu con los botones Flota, Clientes, Reservas, Reportes y Cerrar sesion; por ahora solo Cerrar sesion funciona. Program.cs abre primero el login y, si el inicio de sesion es correcto, abre el menu.
+
+## 09/12/2026 08:50 PM
+
+Se creo el formulario FrmFlota con la tabla de la flota y los botones Agregar, Editar, Cambiar estado, Inactivar y Limpiar, todos creados en el disenador. Al seleccionar un vehiculo de la tabla sus datos pasan a los campos, y el tipo no se puede cambiar al editar. Los errores se capturan con catch especificos para formato de numeros, reglas de negocio, datos invalidos, base de datos y errores inesperados. Ademas, el boton Flota del menu ya abre el formulario.
