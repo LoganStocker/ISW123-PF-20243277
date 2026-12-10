@@ -147,3 +147,7 @@ Se creo la clase ReporteServicio en la capa Negocio, con el metodo GenerarReport
 ## 09/12/2026 08:05 PM
 
 Se creo el proyecto RentaVehiculos.Presentacion en Windows Forms dentro de la misma solucion RentaVehiculos.slnx, con net9.0-windows igual que las otras capas. Tiene referencia solo a RentaVehiculos.Negocio y no a RentaVehiculos.Datos. Se decidio que los controles de los formularios se crean en el disenador, dentro de InitializeComponent en el archivo Designer.cs, y no por codigo, para que se vean en la vista de diseno de Visual Studio.
+
+## 09/12/2026 08:30 PM
+
+Se renombro Form1 a FrmLogin y se le agregaron en el disenador los controles de usuario, clave y el boton Iniciar sesion. El inicio de sesion se hace a traves de UsuarioServicio y muestra mensajes si el usuario o la clave estan vacios o son incorrectos, si hay un error de base de datos o si ocurre un error inesperado. Tambien se creo FrmMenu con los botones Flota, Clientes, Reservas, Reportes y Cerrar sesion; por ahora solo Cerrar sesion funciona. Program.cs abre primero el login y, si el inicio de sesion es correcto, abre el menu.
