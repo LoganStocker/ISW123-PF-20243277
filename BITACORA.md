@@ -163,3 +163,7 @@ En FrmFlota el estado ahora solo se lee al agregar un vehiculo, para que un vehi
 ## 10/12/2026 07:37 PM
 
 Se agrego el metodo ObtenerClientesInactivos en ClienteDatos y en ClienteServicio, para poder ver los clientes inactivos y reactivarlos segun la regla 11. Tambien se creo el formulario FrmClientes con la tabla de clientes y los botones Agregar, Editar, Inactivar, Reactivar y Limpiar, todos creados en el disenador. Tiene una busqueda por nombre o cedula que no distingue mayusculas y una casilla Ver inactivos, que muestra los clientes inactivos y activa solo el boton Reactivar. Ademas, el boton Clientes del menu ya abre el formulario.
+
+## 10/12/2026 07:39 PM
+
+En FrmClientes se agrego CurrentCell = null al limpiar los campos, igual que ya tenia FrmFlota, para que despues de Limpiar no quede ningun cliente seleccionado. Tambien se cambio el orden al marcar Ver inactivos: primero se cargan los clientes y despues se limpian los campos, para que la primera fila no deje datos en las cajas.
