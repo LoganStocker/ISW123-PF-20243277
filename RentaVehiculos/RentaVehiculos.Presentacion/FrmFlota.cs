@@ -110,11 +110,6 @@ public partial class FrmFlota : Form
         vehiculo.Marca = txtMarca.Text;
         vehiculo.Modelo = txtModelo.Text;
         vehiculo.PrecioPorDia = decimal.Parse(txtPrecio.Text);
-
-        if (cmbEstado.SelectedItem == null)
-            throw new ArgumentException("Selecciona el estado.");
-
-        vehiculo.Estado = Enum.Parse<EstadoVehiculo>((string)cmbEstado.SelectedItem);
         return vehiculo;
     }
 
@@ -134,6 +129,11 @@ public partial class FrmFlota : Form
         try
         {
             var vehiculo = LeerVehiculoDeCampos();
+
+            if (cmbEstado.SelectedItem == null)
+                throw new ArgumentException("Selecciona el estado.");
+
+            vehiculo.Estado = Enum.Parse<EstadoVehiculo>((string)cmbEstado.SelectedItem);
             _vehiculoServicio.AgregarVehiculo(vehiculo);
             CargarFlota();
             LimpiarCampos();
