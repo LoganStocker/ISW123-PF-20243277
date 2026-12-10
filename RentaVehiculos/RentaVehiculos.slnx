@@ -6,4 +6,5 @@
   </Folder>
   <Project Path="RentaVehiculos.Datos/RentaVehiculos.Datos.csproj" />
   <Project Path="RentaVehiculos.Negocio/RentaVehiculos.Negocio.csproj" />
+  <Project Path="RentaVehiculos.Presentacion/RentaVehiculos.Presentacion.csproj" />
 </Solution>
