@@ -155,3 +155,7 @@ Se renombro Form1 a FrmLogin y se le agregaron en el disenador los controles de 
 ## 09/12/2026 08:50 PM
 
 Se creo el formulario FrmFlota con la tabla de la flota y los botones Agregar, Editar, Cambiar estado, Inactivar y Limpiar, todos creados en el disenador. Al seleccionar un vehiculo de la tabla sus datos pasan a los campos, y el tipo no se puede cambiar al editar. Los errores se capturan con catch especificos para formato de numeros, reglas de negocio, datos invalidos, base de datos y errores inesperados. Ademas, el boton Flota del menu ya abre el formulario.
+
+## 09/12/2026 08:52 PM
+
+En FrmFlota el estado ahora solo se lee al agregar un vehiculo, para que un vehiculo Rentado se pueda editar. Al editar se conserva el estado que tiene en la base de datos.
