@@ -26,6 +26,27 @@ public class ClienteDatos
         return lista;
     }
 
+    public List<Cliente> ObtenerClientesInactivos()
+    {
+        var lista = new List<Cliente>();
+
+        using var conexion = ConexionBD.CrearConexion();
+        conexion.Open();
+
+        string sql = @"SELECT IdCliente, Nombre, Cedula, Licencia,
+                              VencimientoCedula, VencimientoLicencia, Activo
+                       FROM Clientes
+                       WHERE Activo = 0";
+
+        using var comando = new SqlCommand(sql, conexion);
+        using var lector = comando.ExecuteReader();
+
+        while (lector.Read())
+            lista.Add(ConvertirACliente(lector));
+
+        return lista;
+    }
+
     public Cliente? ObtenerClientePorId(int idCliente)
     {
         using var conexion = ConexionBD.CrearConexion();

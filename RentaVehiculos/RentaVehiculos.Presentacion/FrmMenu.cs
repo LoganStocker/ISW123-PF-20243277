@@ -13,6 +13,12 @@ public partial class FrmMenu : Form
         formulario.ShowDialog();
     }
 
+    private void btnClientes_Click(object sender, EventArgs e)
+    {
+        using var formulario = new FrmClientes();
+        formulario.ShowDialog();
+    }
+
     private void btnCerrarSesion_Click(object sender, EventArgs e)
     {
         Close();

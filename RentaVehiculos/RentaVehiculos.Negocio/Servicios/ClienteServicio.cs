@@ -14,6 +14,11 @@ public class ClienteServicio
         return _clienteDatos.ObtenerClientes();
     }
 
+    public List<Cliente> ObtenerClientesInactivos()
+    {
+        return _clienteDatos.ObtenerClientesInactivos();
+    }
+
     public List<Cliente> BuscarClientes(string texto)
     {
         return Filtros.Filtrar(_clienteDatos.ObtenerClientes(), c =>
