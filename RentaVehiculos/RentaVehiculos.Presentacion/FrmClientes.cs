@@ -56,8 +56,8 @@ public partial class FrmClientes : Form
             btnEditar.Enabled = !ver;
             btnInactivar.Enabled = !ver;
             btnReactivar.Enabled = ver;
-            LimpiarCampos();
             CargarClientes();
+            LimpiarCampos();
         }
         catch (ReglaNegocioException ex)
         {
@@ -120,6 +120,7 @@ public partial class FrmClientes : Form
         dtpVencCedula.Value = DateTime.Today;
         dtpVencLicencia.Value = DateTime.Today;
         dgvClientes.ClearSelection();
+        dgvClientes.CurrentCell = null;
     }
 
     private void MostrarError(string mensaje)
