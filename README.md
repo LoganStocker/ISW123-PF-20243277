@@ -24,4 +24,21 @@ Dentro de esa misma idea, el sistema tambien evita otros dos problemas: el diner
 
 ## Como usarlo
 
+Requisitos: Windows, Visual Studio 2022 (version 17.14 o superior) o Visual Studio 2026 con la carga de trabajo "Desarrollo de escritorio con .NET", .NET 9, y SQL Server (Express o Developer) con SQL Server Management Studio.
+
+1. Clona el repositorio: git clone https://github.com/LoganStocker/ISW123-PF-20243277.git (o en Visual Studio: Git, Clonar repositorio).
+2. Abre SQL Server Management Studio, conectate a tu servidor local y ejecuta el archivo BaseDeDatos/RentaVehiculosDB.sql. Crea la base RentaVehiculosDB con sus tablas y el usuario Logan.
+3. Opcional, para probar con datos: ejecuta BaseDeDatos/DatosPrueba.sql. Crea vehiculos, clientes y reservas de prueba con fechas pasadas. Se puede ejecutar varias veces y conviene ejecutarlo justo antes de probar, porque las fechas se calculan con el dia en que se ejecuta.
+4. Abre RentaVehiculos/RentaVehiculos.slnx con Visual Studio. En el Explorador de soluciones, haz clic derecho sobre RentaVehiculos.Presentacion y elige "Establecer como proyecto de inicio" (si no lo esta ya). Pulsa F5.
+5. Inicia sesion con el usuario Logan y la clave 062606.
+
+El programa se conecta con Server=. y autenticacion de Windows. Si tu SQL Server tiene otro nombre de instancia, cambia la constante de conexion en RentaVehiculos.Datos/ConexionesCambiosDB/ConexionBD.cs.
+
+Que probar:
+- Flota: agrega un vehiculo, editalo, cambia su estado e inactivalo. Cambia el precio de uno rentado y mira como se recalcula su reserva activa.
+- Clientes: agrega un cliente, busca por nombre sin importar mayusculas, inactivalo y reactivalo con "Ver inactivos".
+- Reservas: crea una reserva con 31 dias (regla 1) y otra con Pedro Santana, que tiene la cedula vencida (regla 4). Crea una valida, cancelala y mira como el vehiculo vuelve a estar disponible.
+- Devolucion tardia: con los datos de prueba, registra la devolucion de la reserva activa de 5 dias de duracion (es la del Porsche). Se calculan los dias de retraso, el recargo y el deposito devuelto, y se guardan los pagos de Alquiler y Recargo.
+- Reportes: genera el reporte de flota buscando "porsche", y el reporte de reservas asincrono; cancelalo a la mitad.
+
 ## Donde esta cada requisito
