@@ -167,3 +167,7 @@ Se agrego el metodo ObtenerClientesInactivos en ClienteDatos y en ClienteServici
 ## 10/12/2026 07:39 PM
 
 En FrmClientes se agrego CurrentCell = null al limpiar los campos, igual que ya tenia FrmFlota, para que despues de Limpiar no quede ningun cliente seleccionado. Tambien se cambio el orden al marcar Ver inactivos: primero se cargan los clientes y despues se limpian los campos, para que la primera fila no deje datos en las cajas.
+
+## 10/12/2026 08:39 PM
+
+Se agrego a ReservaServicio el metodo ObtenerReservas, que devuelve la lista de reservas. Tambien se creo el formulario FrmReservas con la tabla de reservas y los botones Crear reserva, Editar dias, Cancelar reserva, Registrar devolucion y Limpiar, todos creados en el disenador. El formulario se suscribe con dos metodos al evento ReservaCambiada: ActualizarTabla, que recarga la tabla y los combos, y MostrarUltimaAccion, que muestra la ultima accion realizada. Los vehiculos del combo se filtran con una lambda para mostrar solo los que se pueden reservar. Ademas, el boton Reservas del menu ya abre el formulario.
