@@ -42,3 +42,31 @@ Que probar:
 - Reportes: genera el reporte de flota buscando "porsche", y el reporte de reservas asincrono; cancelalo a la mitad.
 
 ## Donde esta cada requisito
+
+Las rutas empiezan en la carpeta RentaVehiculos/ del repositorio. Datos es RentaVehiculos.Datos, Negocio es RentaVehiculos.Negocio y Presentacion es RentaVehiculos.Presentacion.
+
+| Requisito | Archivo y metodo |
+|-----------|------------------|
+| Validaciones con if y switch | Negocio/Servicios/ReservaServicio.cs, CrearReserva (reglas 1, 3, 4 y 11). Negocio/Servicios/VehiculoServicio.cs, EditarVehiculo y CambiarEstadoVehiculo (regla 9). Datos/ConexionesCambiosDB/VehiculoDatos.cs, AgregarVehiculo y EditarVehiculo (switch con patrones de tipo) |
+| Expresion switch con patrones | Datos/ConexionesCambiosDB/VehiculoDatos.cs, ConvertirAVehiculo. Presentacion/FrmFlota.cs, LeerVehiculoDeCampos. Datos/ConexionesCambiosDB/ReservaDatos.cs, ConvertirAReserva (patron is DateTime fecha) |
+| Ciclos sobre List | Negocio/Servicios/ReporteServicio.cs, GenerarReporteFlota y GenerarReporteReservas (foreach). Negocio/Utilidades/Filtros.cs, Filtrar |
+| Ciclos sobre Dictionary | Negocio/Servicios/ReservaServicio.cs, ContarReservasPorEstado (llena un Dictionary). Presentacion/FrmReportes.cs, btnResumenEstados_Click (foreach sobre el Dictionary) |
+| Evento propio con EventHandler<T> y 2 suscriptores | Negocio/Servicios/ReservaServicio.cs, event ReservaCambiada (EventHandler<ReservaEventArgs>) y OnReservaCambiada. Negocio/Servicios/ReservaEventArgs.cs. Suscriptores en Presentacion/FrmReservas.cs, constructor: ActualizarTabla y MostrarUltimaAccion |
+| Delegados o lambdas para filtrar | Negocio/Utilidades/Filtros.cs, Filtrar (recibe un Func). Usos: Presentacion/FrmReservas.cs, CargarCombos. Negocio/Servicios/ReporteServicio.cs, GenerarReporteFlota. Negocio/Servicios/ClienteServicio.cs, BuscarClientes. Negocio/Servicios/VehiculoServicio.cs, TieneReservaActiva (Any con lambda) |
+| Operacion async/await con cancelacion | Negocio/Servicios/ReporteServicio.cs, GenerarReporteReservasAsync (recibe un CancellationToken). Presentacion/FrmReportes.cs, btnReporteAsync_Click y btnCancelarReporte_Click |
+| Excepcion propia | Datos/Modelos/ReglaNegocioException.cs. Se lanza en Negocio/Servicios/ReservaServicio.cs, VehiculoServicio.cs y ClienteServicio.cs |
+| try/catch especificos y ningun dato invalido cierra el programa | Presentacion/FrmFlota.cs, btnAgregar_Click y los demas botones (catch de FormatException, ReglaNegocioException, ArgumentException, SqlException y Exception). Igual en FrmClientes.cs, FrmReservas.cs, FrmLogin.cs y FrmReportes.cs. Datos/ConexionesCambiosDB/ReservaDatos.cs, AgregarReserva (transaccion con Rollback) |
+| enum | Datos/Modelos/EstadoVehiculo.cs, EstadoReserva.cs y ConceptoPago.cs |
+| record | Datos/Modelos/Deposito.cs |
+| Generico | Negocio/Utilidades/Filtros.cs, Filtrar<T> |
+| 2 metodos de extension | Negocio/Utilidades/Extensiones.cs, AFormatoMoneda y ContieneSinMayusculas |
+| Clase base abstracta con 2 hijas | Datos/Modelos/Vehiculo.cs (abstracta), AutoDeportivo.cs y Jeepeta.cs |
+| Interfaz propia | Datos/Modelos/IReservable.cs, PuedeReservarse (implementada en Vehiculo.cs) |
+| Propiedades con validacion | Datos/Modelos/Vehiculo.cs, Placa y PrecioPorDia. Cliente.cs, Nombre, Cedula y Licencia. Reserva.cs, Dias. Pago.cs, Monto. AutoDeportivo.cs, CaballosFuerza |
+| IComparable | Datos/Modelos/Reserva.cs, CompareTo (por FechaInicio) |
+| IEnumerable | Datos/Modelos/Flota.cs, GetEnumerator con yield return. Se usa en Negocio/Servicios/VehiculoServicio.cs, ObtenerFlota |
+| Atributo propio leido con reflection | Datos/Modelos/ColumnaAtributo.cs. Se aplica en Datos/Modelos/Vehiculo.cs. Se lee en Negocio/Servicios/ReporteServicio.cs, ObtenerColumnas (GetCustomAttribute) |
+| Reporte con StringBuilder y formato es-DO | Negocio/Servicios/ReporteServicio.cs, GenerarReporteFlota y GenerarReporteReservas. Negocio/Utilidades/Extensiones.cs, AFormatoMoneda (CultureInfo es-DO) |
+| Busqueda sin importar mayusculas | Negocio/Utilidades/Extensiones.cs, ContieneSinMayusculas (OrdinalIgnoreCase). Se usa en ReporteServicio.cs, GenerarReporteFlota, y en ClienteServicio.cs, BuscarClientes |
+| Interfaz clara y codigo en varias clases | Presentacion/FrmLogin.cs, FrmMenu.cs, FrmFlota.cs, FrmClientes.cs, FrmReservas.cs y FrmReportes.cs. Tres capas: Datos, Negocio y Presentacion |
+| README y bitacora | README.md y BITACORA.md en la raiz del repositorio |
