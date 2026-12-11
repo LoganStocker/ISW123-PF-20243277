@@ -114,13 +114,13 @@ public partial class FrmClientes : Form
 
     private void LimpiarCampos()
     {
+        dgvClientes.CurrentCell = null;
+        dgvClientes.ClearSelection();
         txtNombre.Clear();
         txtCedula.Clear();
         txtLicencia.Clear();
         dtpVencCedula.Value = DateTime.Today;
         dtpVencLicencia.Value = DateTime.Today;
-        dgvClientes.ClearSelection();
-        dgvClientes.CurrentCell = null;
     }
 
     private void MostrarError(string mensaje)

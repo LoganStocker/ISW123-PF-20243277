@@ -84,6 +84,8 @@ public partial class FrmFlota : Form
 
     private void LimpiarCampos()
     {
+        dgvVehiculos.CurrentCell = null;
+        dgvVehiculos.ClearSelection();
         txtPlaca.Clear();
         txtMarca.Clear();
         txtModelo.Clear();
@@ -93,8 +95,6 @@ public partial class FrmFlota : Form
         cmbTipo.SelectedIndex = -1;
         cmbEstado.SelectedIndex = -1;
         cmbTipo.Enabled = true;
-        dgvVehiculos.ClearSelection();
-        dgvVehiculos.CurrentCell = null;
     }
 
     private Vehiculo LeerVehiculoDeCampos()
