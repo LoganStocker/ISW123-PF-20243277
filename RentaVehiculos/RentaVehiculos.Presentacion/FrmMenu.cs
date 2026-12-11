@@ -19,6 +19,12 @@ public partial class FrmMenu : Form
         formulario.ShowDialog();
     }
 
+    private void btnReservas_Click(object sender, EventArgs e)
+    {
+        using var formulario = new FrmReservas();
+        formulario.ShowDialog();
+    }
+
     private void btnCerrarSesion_Click(object sender, EventArgs e)
     {
         Close();

@@ -63,6 +63,7 @@ partial class FrmMenu
         btnReservas.TabIndex = 2;
         btnReservas.Text = "Reservas";
         btnReservas.UseVisualStyleBackColor = true;
+        this.btnReservas.Click += new EventHandler(this.btnReservas_Click);
         //
         // btnReportes
         //

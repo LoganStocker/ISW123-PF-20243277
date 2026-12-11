@@ -12,6 +12,11 @@ public class ReservaServicio
 
     public event EventHandler<ReservaEventArgs>? ReservaCambiada;
 
+    public List<Reserva> ObtenerReservas()
+    {
+        return _reservaDatos.ObtenerReservas();
+    }
+
     public Reserva CrearReserva(int idVehiculo, int idCliente, int dias)
     {
         if (dias < 1 || dias > 30)
