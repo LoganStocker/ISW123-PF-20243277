@@ -82,10 +82,12 @@ partial class FrmReservas
         cmbVehiculo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         cmbVehiculo.BackColor = Color.White;
         cmbVehiculo.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbVehiculo.FormattingEnabled = true;
         cmbVehiculo.Location = new Point(150, 20);
         cmbVehiculo.Name = "cmbVehiculo";
         cmbVehiculo.Size = new Size(300, 23);
         cmbVehiculo.TabIndex = 2;
+        this.cmbVehiculo.Format += new ListControlConvertEventHandler(this.cmbVehiculo_Format);
         //
         // lblCliente
         //

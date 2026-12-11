@@ -64,6 +64,12 @@ public partial class FrmReservas : Form
         cmbCliente.DataSource = _clienteServicio.ObtenerClientes();
     }
 
+    private void cmbVehiculo_Format(object sender, ListControlConvertEventArgs e)
+    {
+        if (e.ListItem is Vehiculo vehiculo)
+            e.Value = $"{vehiculo.Placa} - {vehiculo.Marca} {vehiculo.Modelo}";
+    }
+
     private void dgvReservas_SelectionChanged(object sender, EventArgs e)
     {
         MostrarReservaSeleccionada();
