@@ -73,6 +73,7 @@ partial class FrmMenu
         btnReportes.TabIndex = 3;
         btnReportes.Text = "Reportes";
         btnReportes.UseVisualStyleBackColor = true;
+        this.btnReportes.Click += new EventHandler(this.btnReportes_Click);
         //
         // btnCerrarSesion
         //
