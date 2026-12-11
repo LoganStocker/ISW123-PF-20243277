@@ -37,65 +37,90 @@ partial class FrmMenu
         //
         // btnFlota
         //
-        btnFlota.Location = new Point(40, 30);
+        btnFlota.Anchor = AnchorStyles.None;
+        btnFlota.BackColor = Color.LightBlue;
+        btnFlota.FlatStyle = FlatStyle.Flat;
+        btnFlota.ForeColor = Color.Black;
+        btnFlota.Location = new Point(250, 85);
         btnFlota.Name = "btnFlota";
-        btnFlota.Size = new Size(220, 35);
+        btnFlota.Size = new Size(300, 45);
         btnFlota.TabIndex = 0;
         btnFlota.Text = "Flota";
-        btnFlota.UseVisualStyleBackColor = true;
+        btnFlota.UseVisualStyleBackColor = false;
         this.btnFlota.Click += new EventHandler(this.btnFlota_Click);
         //
         // btnClientes
         //
-        btnClientes.Location = new Point(40, 80);
+        btnClientes.Anchor = AnchorStyles.None;
+        btnClientes.BackColor = Color.LightBlue;
+        btnClientes.FlatStyle = FlatStyle.Flat;
+        btnClientes.ForeColor = Color.Black;
+        btnClientes.Location = new Point(250, 150);
         btnClientes.Name = "btnClientes";
-        btnClientes.Size = new Size(220, 35);
+        btnClientes.Size = new Size(300, 45);
         btnClientes.TabIndex = 1;
         btnClientes.Text = "Clientes";
-        btnClientes.UseVisualStyleBackColor = true;
+        btnClientes.UseVisualStyleBackColor = false;
         this.btnClientes.Click += new EventHandler(this.btnClientes_Click);
         //
         // btnReservas
         //
-        btnReservas.Location = new Point(40, 130);
+        btnReservas.Anchor = AnchorStyles.None;
+        btnReservas.BackColor = Color.LightBlue;
+        btnReservas.FlatStyle = FlatStyle.Flat;
+        btnReservas.ForeColor = Color.Black;
+        btnReservas.Location = new Point(250, 215);
         btnReservas.Name = "btnReservas";
-        btnReservas.Size = new Size(220, 35);
+        btnReservas.Size = new Size(300, 45);
         btnReservas.TabIndex = 2;
         btnReservas.Text = "Reservas";
-        btnReservas.UseVisualStyleBackColor = true;
+        btnReservas.UseVisualStyleBackColor = false;
         this.btnReservas.Click += new EventHandler(this.btnReservas_Click);
         //
         // btnReportes
         //
-        btnReportes.Location = new Point(40, 180);
+        btnReportes.Anchor = AnchorStyles.None;
+        btnReportes.BackColor = Color.LightBlue;
+        btnReportes.FlatStyle = FlatStyle.Flat;
+        btnReportes.ForeColor = Color.Black;
+        btnReportes.Location = new Point(250, 280);
         btnReportes.Name = "btnReportes";
-        btnReportes.Size = new Size(220, 35);
+        btnReportes.Size = new Size(300, 45);
         btnReportes.TabIndex = 3;
         btnReportes.Text = "Reportes";
-        btnReportes.UseVisualStyleBackColor = true;
+        btnReportes.UseVisualStyleBackColor = false;
         this.btnReportes.Click += new EventHandler(this.btnReportes_Click);
         //
         // btnCerrarSesion
         //
-        btnCerrarSesion.Location = new Point(40, 240);
+        btnCerrarSesion.Anchor = AnchorStyles.None;
+        btnCerrarSesion.BackColor = Color.LightBlue;
+        btnCerrarSesion.FlatStyle = FlatStyle.Flat;
+        btnCerrarSesion.ForeColor = Color.Black;
+        btnCerrarSesion.Location = new Point(250, 365);
         btnCerrarSesion.Name = "btnCerrarSesion";
-        btnCerrarSesion.Size = new Size(220, 35);
+        btnCerrarSesion.Size = new Size(300, 45);
         btnCerrarSesion.TabIndex = 4;
         btnCerrarSesion.Text = "Cerrar sesion";
-        btnCerrarSesion.UseVisualStyleBackColor = true;
+        btnCerrarSesion.UseVisualStyleBackColor = false;
         this.btnCerrarSesion.Click += new EventHandler(this.btnCerrarSesion_Click);
         //
         // FrmMenu
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(300, 305);
+        BackColor = Color.White;
+        ClientSize = new Size(800, 500);
         Controls.Add(btnFlota);
         Controls.Add(btnClientes);
         Controls.Add(btnReservas);
         Controls.Add(btnReportes);
         Controls.Add(btnCerrarSesion);
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MaximizeBox = true;
+        MinimizeBox = true;
         Name = "FrmMenu";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Renta de Vehiculos - Menu";
         ResumeLayout(false);
     }

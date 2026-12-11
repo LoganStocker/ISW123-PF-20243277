@@ -28,6 +28,7 @@ partial class FrmReservas
     /// </summary>
     private void InitializeComponent()
     {
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         dgvReservas = new DataGridView();
         lblVehiculo = new Label();
         cmbVehiculo = new ComboBox();
@@ -48,20 +49,29 @@ partial class FrmReservas
         //
         dgvReservas.AllowUserToAddRows = false;
         dgvReservas.AllowUserToDeleteRows = false;
+        dgvReservas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        dgvReservas.BackgroundColor = Color.White;
+        dataGridViewCellStyle1.BackColor = Color.LightBlue;
+        dataGridViewCellStyle1.ForeColor = Color.Black;
+        dgvReservas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
         dgvReservas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvReservas.Location = new Point(12, 12);
+        dgvReservas.EnableHeadersVisualStyles = false;
+        dgvReservas.Location = new Point(20, 210);
         dgvReservas.MultiSelect = false;
         dgvReservas.Name = "dgvReservas";
         dgvReservas.ReadOnly = true;
         dgvReservas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvReservas.Size = new Size(736, 220);
+        dgvReservas.Size = new Size(1160, 520);
         dgvReservas.TabIndex = 0;
         this.dgvReservas.SelectionChanged += new EventHandler(this.dgvReservas_SelectionChanged);
         //
         // lblVehiculo
         //
+        lblVehiculo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblVehiculo.AutoSize = true;
-        lblVehiculo.Location = new Point(12, 248);
+        lblVehiculo.BackColor = Color.Transparent;
+        lblVehiculo.ForeColor = Color.Black;
+        lblVehiculo.Location = new Point(20, 24);
         lblVehiculo.Name = "lblVehiculo";
         lblVehiculo.Size = new Size(52, 15);
         lblVehiculo.TabIndex = 1;
@@ -69,16 +79,21 @@ partial class FrmReservas
         //
         // cmbVehiculo
         //
+        cmbVehiculo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        cmbVehiculo.BackColor = Color.White;
         cmbVehiculo.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbVehiculo.Location = new Point(140, 245);
+        cmbVehiculo.Location = new Point(150, 20);
         cmbVehiculo.Name = "cmbVehiculo";
-        cmbVehiculo.Size = new Size(220, 23);
+        cmbVehiculo.Size = new Size(300, 23);
         cmbVehiculo.TabIndex = 2;
         //
         // lblCliente
         //
+        lblCliente.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblCliente.AutoSize = true;
-        lblCliente.Location = new Point(12, 278);
+        lblCliente.BackColor = Color.Transparent;
+        lblCliente.ForeColor = Color.Black;
+        lblCliente.Location = new Point(20, 59);
         lblCliente.Name = "lblCliente";
         lblCliente.Size = new Size(44, 15);
         lblCliente.TabIndex = 3;
@@ -86,16 +101,21 @@ partial class FrmReservas
         //
         // cmbCliente
         //
+        cmbCliente.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        cmbCliente.BackColor = Color.White;
         cmbCliente.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbCliente.Location = new Point(140, 275);
+        cmbCliente.Location = new Point(150, 55);
         cmbCliente.Name = "cmbCliente";
-        cmbCliente.Size = new Size(220, 23);
+        cmbCliente.Size = new Size(300, 23);
         cmbCliente.TabIndex = 4;
         //
         // lblDias
         //
+        lblDias.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblDias.AutoSize = true;
-        lblDias.Location = new Point(12, 308);
+        lblDias.BackColor = Color.Transparent;
+        lblDias.ForeColor = Color.Black;
+        lblDias.Location = new Point(20, 94);
         lblDias.Name = "lblDias";
         lblDias.Size = new Size(29, 15);
         lblDias.TabIndex = 5;
@@ -103,65 +123,90 @@ partial class FrmReservas
         //
         // txtDias
         //
-        txtDias.Location = new Point(140, 305);
+        txtDias.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        txtDias.BackColor = Color.White;
+        txtDias.Location = new Point(150, 90);
         txtDias.Name = "txtDias";
-        txtDias.Size = new Size(220, 23);
+        txtDias.Size = new Size(300, 23);
         txtDias.TabIndex = 6;
         //
         // btnCrear
         //
-        btnCrear.Location = new Point(12, 345);
+        btnCrear.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnCrear.BackColor = Color.LightBlue;
+        btnCrear.FlatStyle = FlatStyle.Flat;
+        btnCrear.ForeColor = Color.Black;
+        btnCrear.Location = new Point(20, 135);
         btnCrear.Name = "btnCrear";
-        btnCrear.Size = new Size(136, 30);
+        btnCrear.Size = new Size(160, 32);
         btnCrear.TabIndex = 7;
         btnCrear.Text = "Crear reserva";
-        btnCrear.UseVisualStyleBackColor = true;
+        btnCrear.UseVisualStyleBackColor = false;
         this.btnCrear.Click += new EventHandler(this.btnCrear_Click);
         //
         // btnEditar
         //
-        btnEditar.Location = new Point(162, 345);
+        btnEditar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnEditar.BackColor = Color.LightBlue;
+        btnEditar.FlatStyle = FlatStyle.Flat;
+        btnEditar.ForeColor = Color.Black;
+        btnEditar.Location = new Point(195, 135);
         btnEditar.Name = "btnEditar";
-        btnEditar.Size = new Size(136, 30);
+        btnEditar.Size = new Size(160, 32);
         btnEditar.TabIndex = 8;
         btnEditar.Text = "Editar dias";
-        btnEditar.UseVisualStyleBackColor = true;
+        btnEditar.UseVisualStyleBackColor = false;
         this.btnEditar.Click += new EventHandler(this.btnEditar_Click);
         //
         // btnCancelar
         //
-        btnCancelar.Location = new Point(312, 345);
+        btnCancelar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnCancelar.BackColor = Color.LightBlue;
+        btnCancelar.FlatStyle = FlatStyle.Flat;
+        btnCancelar.ForeColor = Color.Black;
+        btnCancelar.Location = new Point(370, 135);
         btnCancelar.Name = "btnCancelar";
-        btnCancelar.Size = new Size(136, 30);
+        btnCancelar.Size = new Size(160, 32);
         btnCancelar.TabIndex = 9;
         btnCancelar.Text = "Cancelar reserva";
-        btnCancelar.UseVisualStyleBackColor = true;
+        btnCancelar.UseVisualStyleBackColor = false;
         this.btnCancelar.Click += new EventHandler(this.btnCancelar_Click);
         //
         // btnDevolver
         //
-        btnDevolver.Location = new Point(462, 345);
+        btnDevolver.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnDevolver.BackColor = Color.LightBlue;
+        btnDevolver.FlatStyle = FlatStyle.Flat;
+        btnDevolver.ForeColor = Color.Black;
+        btnDevolver.Location = new Point(545, 135);
         btnDevolver.Name = "btnDevolver";
-        btnDevolver.Size = new Size(136, 30);
+        btnDevolver.Size = new Size(160, 32);
         btnDevolver.TabIndex = 10;
         btnDevolver.Text = "Registrar devolucion";
-        btnDevolver.UseVisualStyleBackColor = true;
+        btnDevolver.UseVisualStyleBackColor = false;
         this.btnDevolver.Click += new EventHandler(this.btnDevolver_Click);
         //
         // btnLimpiar
         //
-        btnLimpiar.Location = new Point(612, 345);
+        btnLimpiar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnLimpiar.BackColor = Color.LightBlue;
+        btnLimpiar.FlatStyle = FlatStyle.Flat;
+        btnLimpiar.ForeColor = Color.Black;
+        btnLimpiar.Location = new Point(720, 135);
         btnLimpiar.Name = "btnLimpiar";
-        btnLimpiar.Size = new Size(136, 30);
+        btnLimpiar.Size = new Size(160, 32);
         btnLimpiar.TabIndex = 11;
         btnLimpiar.Text = "Limpiar";
-        btnLimpiar.UseVisualStyleBackColor = true;
+        btnLimpiar.UseVisualStyleBackColor = false;
         this.btnLimpiar.Click += new EventHandler(this.btnLimpiar_Click);
         //
         // lblUltimaAccion
         //
+        lblUltimaAccion.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblUltimaAccion.AutoSize = true;
-        lblUltimaAccion.Location = new Point(12, 395);
+        lblUltimaAccion.BackColor = Color.Transparent;
+        lblUltimaAccion.ForeColor = Color.Black;
+        lblUltimaAccion.Location = new Point(20, 182);
         lblUltimaAccion.Name = "lblUltimaAccion";
         lblUltimaAccion.Size = new Size(0, 15);
         lblUltimaAccion.TabIndex = 12;
@@ -171,7 +216,8 @@ partial class FrmReservas
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(760, 425);
+        BackColor = Color.White;
+        ClientSize = new Size(1200, 750);
         Controls.Add(dgvReservas);
         Controls.Add(lblVehiculo);
         Controls.Add(cmbVehiculo);
@@ -185,7 +231,11 @@ partial class FrmReservas
         Controls.Add(btnDevolver);
         Controls.Add(btnLimpiar);
         Controls.Add(lblUltimaAccion);
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MaximizeBox = true;
+        MinimizeBox = true;
         Name = "FrmReservas";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Renta de Vehiculos - Reservas";
         this.Load += new EventHandler(this.FrmReservas_Load);
         ((System.ComponentModel.ISupportInitialize)dgvReservas).EndInit();

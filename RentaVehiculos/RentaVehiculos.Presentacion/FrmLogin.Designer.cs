@@ -37,8 +37,11 @@ partial class FrmLogin
         //
         // lblUsuario
         //
+        lblUsuario.Anchor = AnchorStyles.None;
         lblUsuario.AutoSize = true;
-        lblUsuario.Location = new Point(40, 30);
+        lblUsuario.BackColor = Color.Transparent;
+        lblUsuario.ForeColor = Color.Black;
+        lblUsuario.Location = new Point(180, 110);
         lblUsuario.Name = "lblUsuario";
         lblUsuario.Size = new Size(47, 15);
         lblUsuario.TabIndex = 0;
@@ -46,15 +49,20 @@ partial class FrmLogin
         //
         // txtUsuario
         //
-        txtUsuario.Location = new Point(40, 50);
+        txtUsuario.Anchor = AnchorStyles.None;
+        txtUsuario.BackColor = Color.White;
+        txtUsuario.Location = new Point(180, 130);
         txtUsuario.Name = "txtUsuario";
         txtUsuario.Size = new Size(240, 23);
         txtUsuario.TabIndex = 1;
         //
         // lblClave
         //
+        lblClave.Anchor = AnchorStyles.None;
         lblClave.AutoSize = true;
-        lblClave.Location = new Point(40, 85);
+        lblClave.BackColor = Color.Transparent;
+        lblClave.ForeColor = Color.Black;
+        lblClave.Location = new Point(180, 170);
         lblClave.Name = "lblClave";
         lblClave.Size = new Size(36, 15);
         lblClave.TabIndex = 2;
@@ -62,7 +70,9 @@ partial class FrmLogin
         //
         // txtClave
         //
-        txtClave.Location = new Point(40, 105);
+        txtClave.Anchor = AnchorStyles.None;
+        txtClave.BackColor = Color.White;
+        txtClave.Location = new Point(180, 190);
         txtClave.Name = "txtClave";
         txtClave.Size = new Size(240, 23);
         txtClave.TabIndex = 3;
@@ -70,25 +80,34 @@ partial class FrmLogin
         //
         // btnIniciarSesion
         //
-        btnIniciarSesion.Location = new Point(40, 145);
+        btnIniciarSesion.Anchor = AnchorStyles.None;
+        btnIniciarSesion.BackColor = Color.LightBlue;
+        btnIniciarSesion.FlatStyle = FlatStyle.Flat;
+        btnIniciarSesion.ForeColor = Color.Black;
+        btnIniciarSesion.Location = new Point(180, 235);
         btnIniciarSesion.Name = "btnIniciarSesion";
-        btnIniciarSesion.Size = new Size(240, 30);
+        btnIniciarSesion.Size = new Size(240, 35);
         btnIniciarSesion.TabIndex = 4;
         btnIniciarSesion.Text = "Iniciar sesion";
-        btnIniciarSesion.UseVisualStyleBackColor = true;
+        btnIniciarSesion.UseVisualStyleBackColor = false;
         this.btnIniciarSesion.Click += new EventHandler(this.btnIniciarSesion_Click);
         //
         // FrmLogin
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(320, 200);
+        BackColor = Color.White;
+        ClientSize = new Size(600, 400);
         Controls.Add(lblUsuario);
         Controls.Add(txtUsuario);
         Controls.Add(lblClave);
         Controls.Add(txtClave);
         Controls.Add(btnIniciarSesion);
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MaximizeBox = true;
+        MinimizeBox = true;
         Name = "FrmLogin";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Renta de Vehiculos";
         ResumeLayout(false);
         PerformLayout();

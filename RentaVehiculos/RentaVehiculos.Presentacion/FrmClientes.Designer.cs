@@ -28,6 +28,7 @@ partial class FrmClientes
     /// </summary>
     private void InitializeComponent()
     {
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         dgvClientes = new DataGridView();
         lblNombre = new Label();
         txtNombre = new TextBox();
@@ -54,20 +55,29 @@ partial class FrmClientes
         //
         dgvClientes.AllowUserToAddRows = false;
         dgvClientes.AllowUserToDeleteRows = false;
+        dgvClientes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        dgvClientes.BackgroundColor = Color.White;
+        dataGridViewCellStyle1.BackColor = Color.LightBlue;
+        dataGridViewCellStyle1.ForeColor = Color.Black;
+        dgvClientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
         dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvClientes.Location = new Point(12, 12);
+        dgvClientes.EnableHeadersVisualStyles = false;
+        dgvClientes.Location = new Point(20, 235);
         dgvClientes.MultiSelect = false;
         dgvClientes.Name = "dgvClientes";
         dgvClientes.ReadOnly = true;
         dgvClientes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvClientes.Size = new Size(736, 220);
+        dgvClientes.Size = new Size(1160, 495);
         dgvClientes.TabIndex = 0;
         this.dgvClientes.SelectionChanged += new EventHandler(this.dgvClientes_SelectionChanged);
         //
         // lblNombre
         //
+        lblNombre.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblNombre.AutoSize = true;
-        lblNombre.Location = new Point(12, 248);
+        lblNombre.BackColor = Color.Transparent;
+        lblNombre.ForeColor = Color.Black;
+        lblNombre.Location = new Point(20, 24);
         lblNombre.Name = "lblNombre";
         lblNombre.Size = new Size(51, 15);
         lblNombre.TabIndex = 1;
@@ -75,15 +85,20 @@ partial class FrmClientes
         //
         // txtNombre
         //
-        txtNombre.Location = new Point(140, 245);
+        txtNombre.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        txtNombre.BackColor = Color.White;
+        txtNombre.Location = new Point(150, 20);
         txtNombre.Name = "txtNombre";
-        txtNombre.Size = new Size(220, 23);
+        txtNombre.Size = new Size(300, 23);
         txtNombre.TabIndex = 2;
         //
         // lblCedula
         //
+        lblCedula.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblCedula.AutoSize = true;
-        lblCedula.Location = new Point(12, 278);
+        lblCedula.BackColor = Color.Transparent;
+        lblCedula.ForeColor = Color.Black;
+        lblCedula.Location = new Point(20, 59);
         lblCedula.Name = "lblCedula";
         lblCedula.Size = new Size(44, 15);
         lblCedula.TabIndex = 3;
@@ -91,15 +106,20 @@ partial class FrmClientes
         //
         // txtCedula
         //
-        txtCedula.Location = new Point(140, 275);
+        txtCedula.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        txtCedula.BackColor = Color.White;
+        txtCedula.Location = new Point(150, 55);
         txtCedula.Name = "txtCedula";
-        txtCedula.Size = new Size(220, 23);
+        txtCedula.Size = new Size(300, 23);
         txtCedula.TabIndex = 4;
         //
         // lblLicencia
         //
+        lblLicencia.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblLicencia.AutoSize = true;
-        lblLicencia.Location = new Point(12, 308);
+        lblLicencia.BackColor = Color.Transparent;
+        lblLicencia.ForeColor = Color.Black;
+        lblLicencia.Location = new Point(20, 94);
         lblLicencia.Name = "lblLicencia";
         lblLicencia.Size = new Size(49, 15);
         lblLicencia.TabIndex = 5;
@@ -107,15 +127,20 @@ partial class FrmClientes
         //
         // txtLicencia
         //
-        txtLicencia.Location = new Point(140, 305);
+        txtLicencia.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        txtLicencia.BackColor = Color.White;
+        txtLicencia.Location = new Point(150, 90);
         txtLicencia.Name = "txtLicencia";
-        txtLicencia.Size = new Size(220, 23);
+        txtLicencia.Size = new Size(300, 23);
         txtLicencia.TabIndex = 6;
         //
         // lblVencCedula
         //
+        lblVencCedula.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblVencCedula.AutoSize = true;
-        lblVencCedula.Location = new Point(390, 248);
+        lblVencCedula.BackColor = Color.Transparent;
+        lblVencCedula.ForeColor = Color.Black;
+        lblVencCedula.Location = new Point(500, 24);
         lblVencCedula.Name = "lblVencCedula";
         lblVencCedula.Size = new Size(145, 15);
         lblVencCedula.TabIndex = 7;
@@ -123,16 +148,21 @@ partial class FrmClientes
         //
         // dtpVencCedula
         //
+        dtpVencCedula.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        dtpVencCedula.BackColor = Color.White;
         dtpVencCedula.Format = DateTimePickerFormat.Short;
-        dtpVencCedula.Location = new Point(560, 245);
+        dtpVencCedula.Location = new Point(680, 20);
         dtpVencCedula.Name = "dtpVencCedula";
-        dtpVencCedula.Size = new Size(188, 23);
+        dtpVencCedula.Size = new Size(270, 23);
         dtpVencCedula.TabIndex = 8;
         //
         // lblVencLicencia
         //
+        lblVencLicencia.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         lblVencLicencia.AutoSize = true;
-        lblVencLicencia.Location = new Point(390, 278);
+        lblVencLicencia.BackColor = Color.Transparent;
+        lblVencLicencia.ForeColor = Color.Black;
+        lblVencLicencia.Location = new Point(500, 59);
         lblVencLicencia.Name = "lblVencLicencia";
         lblVencLicencia.Size = new Size(150, 15);
         lblVencLicencia.TabIndex = 9;
@@ -140,96 +170,128 @@ partial class FrmClientes
         //
         // dtpVencLicencia
         //
+        dtpVencLicencia.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        dtpVencLicencia.BackColor = Color.White;
         dtpVencLicencia.Format = DateTimePickerFormat.Short;
-        dtpVencLicencia.Location = new Point(560, 275);
+        dtpVencLicencia.Location = new Point(680, 55);
         dtpVencLicencia.Name = "dtpVencLicencia";
-        dtpVencLicencia.Size = new Size(188, 23);
+        dtpVencLicencia.Size = new Size(270, 23);
         dtpVencLicencia.TabIndex = 10;
         //
         // btnAgregar
         //
-        btnAgregar.Location = new Point(12, 345);
+        btnAgregar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnAgregar.BackColor = Color.LightBlue;
+        btnAgregar.FlatStyle = FlatStyle.Flat;
+        btnAgregar.ForeColor = Color.Black;
+        btnAgregar.Location = new Point(20, 135);
         btnAgregar.Name = "btnAgregar";
-        btnAgregar.Size = new Size(136, 30);
+        btnAgregar.Size = new Size(160, 32);
         btnAgregar.TabIndex = 11;
         btnAgregar.Text = "Agregar";
-        btnAgregar.UseVisualStyleBackColor = true;
+        btnAgregar.UseVisualStyleBackColor = false;
         this.btnAgregar.Click += new EventHandler(this.btnAgregar_Click);
         //
         // btnEditar
         //
-        btnEditar.Location = new Point(162, 345);
+        btnEditar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnEditar.BackColor = Color.LightBlue;
+        btnEditar.FlatStyle = FlatStyle.Flat;
+        btnEditar.ForeColor = Color.Black;
+        btnEditar.Location = new Point(195, 135);
         btnEditar.Name = "btnEditar";
-        btnEditar.Size = new Size(136, 30);
+        btnEditar.Size = new Size(160, 32);
         btnEditar.TabIndex = 12;
         btnEditar.Text = "Editar";
-        btnEditar.UseVisualStyleBackColor = true;
+        btnEditar.UseVisualStyleBackColor = false;
         this.btnEditar.Click += new EventHandler(this.btnEditar_Click);
         //
         // btnInactivar
         //
-        btnInactivar.Location = new Point(312, 345);
+        btnInactivar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnInactivar.BackColor = Color.LightBlue;
+        btnInactivar.FlatStyle = FlatStyle.Flat;
+        btnInactivar.ForeColor = Color.Black;
+        btnInactivar.Location = new Point(370, 135);
         btnInactivar.Name = "btnInactivar";
-        btnInactivar.Size = new Size(136, 30);
+        btnInactivar.Size = new Size(160, 32);
         btnInactivar.TabIndex = 13;
         btnInactivar.Text = "Inactivar";
-        btnInactivar.UseVisualStyleBackColor = true;
+        btnInactivar.UseVisualStyleBackColor = false;
         this.btnInactivar.Click += new EventHandler(this.btnInactivar_Click);
         //
         // btnReactivar
         //
+        btnReactivar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnReactivar.BackColor = Color.LightBlue;
         btnReactivar.Enabled = false;
-        btnReactivar.Location = new Point(462, 345);
+        btnReactivar.FlatStyle = FlatStyle.Flat;
+        btnReactivar.ForeColor = Color.Black;
+        btnReactivar.Location = new Point(545, 135);
         btnReactivar.Name = "btnReactivar";
-        btnReactivar.Size = new Size(136, 30);
+        btnReactivar.Size = new Size(160, 32);
         btnReactivar.TabIndex = 14;
         btnReactivar.Text = "Reactivar";
-        btnReactivar.UseVisualStyleBackColor = true;
+        btnReactivar.UseVisualStyleBackColor = false;
         this.btnReactivar.Click += new EventHandler(this.btnReactivar_Click);
         //
         // btnLimpiar
         //
-        btnLimpiar.Location = new Point(612, 345);
+        btnLimpiar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnLimpiar.BackColor = Color.LightBlue;
+        btnLimpiar.FlatStyle = FlatStyle.Flat;
+        btnLimpiar.ForeColor = Color.Black;
+        btnLimpiar.Location = new Point(720, 135);
         btnLimpiar.Name = "btnLimpiar";
-        btnLimpiar.Size = new Size(136, 30);
+        btnLimpiar.Size = new Size(160, 32);
         btnLimpiar.TabIndex = 15;
         btnLimpiar.Text = "Limpiar";
-        btnLimpiar.UseVisualStyleBackColor = true;
+        btnLimpiar.UseVisualStyleBackColor = false;
         this.btnLimpiar.Click += new EventHandler(this.btnLimpiar_Click);
         //
         // txtBuscar
         //
-        txtBuscar.Location = new Point(12, 393);
+        txtBuscar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        txtBuscar.BackColor = Color.White;
+        txtBuscar.Location = new Point(20, 190);
         txtBuscar.Name = "txtBuscar";
-        txtBuscar.Size = new Size(286, 23);
+        txtBuscar.Size = new Size(335, 23);
         txtBuscar.TabIndex = 16;
         //
         // btnBuscar
         //
-        btnBuscar.Location = new Point(312, 390);
+        btnBuscar.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        btnBuscar.BackColor = Color.LightBlue;
+        btnBuscar.FlatStyle = FlatStyle.Flat;
+        btnBuscar.ForeColor = Color.Black;
+        btnBuscar.Location = new Point(370, 185);
         btnBuscar.Name = "btnBuscar";
-        btnBuscar.Size = new Size(136, 30);
+        btnBuscar.Size = new Size(160, 32);
         btnBuscar.TabIndex = 17;
         btnBuscar.Text = "Buscar";
-        btnBuscar.UseVisualStyleBackColor = true;
+        btnBuscar.UseVisualStyleBackColor = false;
         this.btnBuscar.Click += new EventHandler(this.btnBuscar_Click);
         //
         // chkVerInactivos
         //
+        chkVerInactivos.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         chkVerInactivos.AutoSize = true;
-        chkVerInactivos.Location = new Point(612, 395);
+        chkVerInactivos.BackColor = Color.Transparent;
+        chkVerInactivos.ForeColor = Color.Black;
+        chkVerInactivos.Location = new Point(545, 192);
         chkVerInactivos.Name = "chkVerInactivos";
         chkVerInactivos.Size = new Size(92, 19);
         chkVerInactivos.TabIndex = 18;
         chkVerInactivos.Text = "Ver inactivos";
-        chkVerInactivos.UseVisualStyleBackColor = true;
+        chkVerInactivos.UseVisualStyleBackColor = false;
         this.chkVerInactivos.CheckedChanged += new EventHandler(this.chkVerInactivos_CheckedChanged);
         //
         // FrmClientes
         //
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(760, 435);
+        BackColor = Color.White;
+        ClientSize = new Size(1200, 750);
         Controls.Add(dgvClientes);
         Controls.Add(lblNombre);
         Controls.Add(txtNombre);
@@ -249,7 +311,11 @@ partial class FrmClientes
         Controls.Add(txtBuscar);
         Controls.Add(btnBuscar);
         Controls.Add(chkVerInactivos);
+        FormBorderStyle = FormBorderStyle.Sizable;
+        MaximizeBox = true;
+        MinimizeBox = true;
         Name = "FrmClientes";
+        StartPosition = FormStartPosition.CenterScreen;
         Text = "Renta de Vehiculos - Clientes";
         this.Load += new EventHandler(this.FrmClientes_Load);
         ((System.ComponentModel.ISupportInitialize)dgvClientes).EndInit();
