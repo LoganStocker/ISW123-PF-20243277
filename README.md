@@ -63,7 +63,7 @@ Las rutas empiezan en la carpeta RentaVehiculos/ del repositorio. Datos es Renta
 | Clase base abstracta con 2 hijas | Datos/Modelos/Vehiculo.cs (abstracta), AutoDeportivo.cs y Jeepeta.cs |
 | Interfaz propia | Datos/Modelos/IReservable.cs, PuedeReservarse (implementada en Vehiculo.cs) |
 | Propiedades con validacion | Datos/Modelos/Vehiculo.cs, Placa y PrecioPorDia. Cliente.cs, Nombre, Cedula y Licencia. Reserva.cs, Dias. Pago.cs, Monto. AutoDeportivo.cs, CaballosFuerza |
-| IComparable | Datos/Modelos/Reserva.cs, CompareTo (por FechaInicio) |
+| IComparable | Datos/Modelos/Reserva.cs, CompareTo (por FechaInicio). Se usa en Negocio/Servicios/ReservaServicio.cs, ObtenerReservas (Sort y Reverse) |
 | IEnumerable | Datos/Modelos/Flota.cs, GetEnumerator con yield return. Se usa en Negocio/Servicios/VehiculoServicio.cs, ObtenerFlota |
 | Atributo propio leido con reflection | Datos/Modelos/ColumnaAtributo.cs. Se aplica en Datos/Modelos/Vehiculo.cs. Se lee en Negocio/Servicios/ReporteServicio.cs, ObtenerColumnas (GetCustomAttribute) |
 | Reporte con StringBuilder y formato es-DO | Negocio/Servicios/ReporteServicio.cs, GenerarReporteFlota y GenerarReporteReservas. Negocio/Utilidades/Extensiones.cs, AFormatoMoneda (CultureInfo es-DO) |

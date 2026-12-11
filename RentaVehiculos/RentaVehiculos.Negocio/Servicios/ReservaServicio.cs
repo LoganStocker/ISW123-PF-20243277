@@ -14,7 +14,10 @@ public class ReservaServicio
 
     public List<Reserva> ObtenerReservas()
     {
-        return _reservaDatos.ObtenerReservas();
+        var reservas = _reservaDatos.ObtenerReservas();
+        reservas.Sort();
+        reservas.Reverse();
+        return reservas;
     }
 
     public Reserva CrearReserva(int idVehiculo, int idCliente, int dias)
