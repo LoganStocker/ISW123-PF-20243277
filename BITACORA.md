@@ -175,3 +175,7 @@ Se agrego a ReservaServicio el metodo ObtenerReservas, que devuelve la lista de 
 ## 10/12/2026 08:53 PM
 
 Se creo el formulario FrmReportes con el reporte de flota, que tiene una busqueda por placa, marca o modelo que no distingue mayusculas, y el reporte de reservas con filtro por estado. Tambien tiene un reporte de reservas asincrono con un boton para cancelarlo sin congelar la ventana, y un resumen por estado que usa el Dictionary de ContarReservasPorEstado. Todos los controles se crearon en el disenador. Ademas, el boton Reportes del menu ya abre el formulario. Con esto quedan creados los seis formularios.
+
+## 10/12/2026 09:09 PM
+
+Los seis formularios quedaron con el mismo estilo que FrmReportes. Ahora son mas grandes, se pueden maximizar para verlos en pantalla completa y sus controles se acomodan al agrandar la ventana: en FrmFlota, FrmClientes y FrmReservas los campos y botones quedan arriba y la tabla crece con la ventana, y en FrmLogin y FrmMenu los controles se mantienen centrados. Los colores son solo blanco y azul claro: fondo blanco, botones planos azul claro y encabezados de las tablas en azul claro. Todo se configuro en el disenador, dentro de InitializeComponent.
