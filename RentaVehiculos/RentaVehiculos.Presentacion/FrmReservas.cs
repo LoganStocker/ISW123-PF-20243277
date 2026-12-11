@@ -77,8 +77,8 @@ public partial class FrmReservas : Form
 
         if (dgvReservas.Columns["IdReserva"] is DataGridViewColumn colIdReserva)
             colIdReserva.DisplayIndex = 0;
-        colVehiculo.DisplayIndex = 1;
-        colCliente.DisplayIndex = 2;
+        dgvReservas.Columns["colVehiculo"]!.DisplayIndex = 1;
+        dgvReservas.Columns["colCliente"]!.DisplayIndex = 2;
     }
 
     private void dgvReservas_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -86,13 +86,13 @@ public partial class FrmReservas : Form
         if (e.Value is not int id)
             return;
 
-        if (dgvReservas.Columns[e.ColumnIndex] == colVehiculo
+        if (dgvReservas.Columns[e.ColumnIndex].Name == "colVehiculo"
             && _nombresVehiculos.TryGetValue(id, out string? textoVehiculo))
         {
             e.Value = textoVehiculo;
             e.FormattingApplied = true;
         }
-        else if (dgvReservas.Columns[e.ColumnIndex] == colCliente
+        else if (dgvReservas.Columns[e.ColumnIndex].Name == "colCliente"
             && _nombresClientes.TryGetValue(id, out string? textoCliente))
         {
             e.Value = textoCliente;
