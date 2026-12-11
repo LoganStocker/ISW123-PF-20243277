@@ -10,6 +10,8 @@ public partial class FrmReservas : Form
     private readonly ReservaServicio _reservaServicio = new();
     private readonly VehiculoServicio _vehiculoServicio = new();
     private readonly ClienteServicio _clienteServicio = new();
+    private readonly Dictionary<int, string> _nombresVehiculos = new();
+    private readonly Dictionary<int, string> _nombresClientes = new();
 
     public FrmReservas()
     {
@@ -50,7 +52,52 @@ public partial class FrmReservas : Form
 
     private void CargarReservas()
     {
-        dgvReservas.DataSource = _reservaServicio.ObtenerReservas();
+        var reservas = _reservaServicio.ObtenerReservas();
+
+        _nombresVehiculos.Clear();
+        _nombresClientes.Clear();
+
+        foreach (var vehiculo in _vehiculoServicio.ObtenerFlota())
+            _nombresVehiculos[vehiculo.IdVehiculo] = $"{vehiculo.Placa} - {vehiculo.Marca} {vehiculo.Modelo}";
+
+        foreach (var reserva in reservas)
+        {
+            if (!_nombresVehiculos.ContainsKey(reserva.IdVehiculo)
+                && _vehiculoServicio.ObtenerVehiculoPorId(reserva.IdVehiculo) is Vehiculo vehiculo)
+                _nombresVehiculos[vehiculo.IdVehiculo] = $"{vehiculo.Placa} - {vehiculo.Marca} {vehiculo.Modelo}";
+        }
+
+        foreach (var cliente in _clienteServicio.ObtenerClientes())
+            _nombresClientes[cliente.IdCliente] = cliente.Nombre;
+
+        foreach (var cliente in _clienteServicio.ObtenerClientesInactivos())
+            _nombresClientes[cliente.IdCliente] = cliente.Nombre;
+
+        dgvReservas.DataSource = reservas;
+
+        if (dgvReservas.Columns["IdReserva"] is DataGridViewColumn colIdReserva)
+            colIdReserva.DisplayIndex = 0;
+        colVehiculo.DisplayIndex = 1;
+        colCliente.DisplayIndex = 2;
+    }
+
+    private void dgvReservas_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+    {
+        if (e.Value is not int id)
+            return;
+
+        if (dgvReservas.Columns[e.ColumnIndex] == colVehiculo
+            && _nombresVehiculos.TryGetValue(id, out string? textoVehiculo))
+        {
+            e.Value = textoVehiculo;
+            e.FormattingApplied = true;
+        }
+        else if (dgvReservas.Columns[e.ColumnIndex] == colCliente
+            && _nombresClientes.TryGetValue(id, out string? textoCliente))
+        {
+            e.Value = textoCliente;
+            e.FormattingApplied = true;
+        }
     }
 
     private void CargarCombos()

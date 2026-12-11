@@ -30,6 +30,8 @@ partial class FrmReservas
     {
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         dgvReservas = new DataGridView();
+        colVehiculo = new DataGridViewTextBoxColumn();
+        colCliente = new DataGridViewTextBoxColumn();
         lblVehiculo = new Label();
         cmbVehiculo = new ComboBox();
         lblCliente = new Label();
@@ -55,6 +57,7 @@ partial class FrmReservas
         dataGridViewCellStyle1.ForeColor = Color.Black;
         dgvReservas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
         dgvReservas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvReservas.Columns.AddRange(new DataGridViewColumn[] { colVehiculo, colCliente });
         dgvReservas.EnableHeadersVisualStyles = false;
         dgvReservas.Location = new Point(20, 210);
         dgvReservas.MultiSelect = false;
@@ -64,6 +67,23 @@ partial class FrmReservas
         dgvReservas.Size = new Size(1160, 520);
         dgvReservas.TabIndex = 0;
         this.dgvReservas.SelectionChanged += new EventHandler(this.dgvReservas_SelectionChanged);
+        this.dgvReservas.CellFormatting += new DataGridViewCellFormattingEventHandler(this.dgvReservas_CellFormatting);
+        //
+        // colVehiculo
+        //
+        colVehiculo.DataPropertyName = "IdVehiculo";
+        colVehiculo.HeaderText = "Vehiculo";
+        colVehiculo.Name = "colVehiculo";
+        colVehiculo.ReadOnly = true;
+        colVehiculo.Width = 220;
+        //
+        // colCliente
+        //
+        colCliente.DataPropertyName = "IdCliente";
+        colCliente.HeaderText = "Cliente";
+        colCliente.Name = "colCliente";
+        colCliente.ReadOnly = true;
+        colCliente.Width = 160;
         //
         // lblVehiculo
         //
@@ -248,6 +268,8 @@ partial class FrmReservas
     #endregion
 
     private DataGridView dgvReservas;
+    private DataGridViewTextBoxColumn colVehiculo;
+    private DataGridViewTextBoxColumn colCliente;
     private Label lblVehiculo;
     private ComboBox cmbVehiculo;
     private Label lblCliente;

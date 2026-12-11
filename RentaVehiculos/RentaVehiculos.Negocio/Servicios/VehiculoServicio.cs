@@ -16,6 +16,11 @@ public class VehiculoServicio
         return flota;
     }
 
+    public Vehiculo? ObtenerVehiculoPorId(int idVehiculo)
+    {
+        return _vehiculoDatos.ObtenerVehiculoPorId(idVehiculo);
+    }
+
     public void AgregarVehiculo(Vehiculo vehiculo)
     {
         if (_vehiculoDatos.ExistePlaca(vehiculo.Placa, 0))
