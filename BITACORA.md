@@ -171,3 +171,7 @@ En FrmClientes se agrego CurrentCell = null al limpiar los campos, igual que ya 
 ## 10/12/2026 08:39 PM
 
 Se agrego a ReservaServicio el metodo ObtenerReservas, que devuelve la lista de reservas. Tambien se creo el formulario FrmReservas con la tabla de reservas y los botones Crear reserva, Editar dias, Cancelar reserva, Registrar devolucion y Limpiar, todos creados en el disenador. El formulario se suscribe con dos metodos al evento ReservaCambiada: ActualizarTabla, que recarga la tabla y los combos, y MostrarUltimaAccion, que muestra la ultima accion realizada. Los vehiculos del combo se filtran con una lambda para mostrar solo los que se pueden reservar. Ademas, el boton Reservas del menu ya abre el formulario.
+
+## 10/12/2026 08:53 PM
+
+Se creo el formulario FrmReportes con el reporte de flota, que tiene una busqueda por placa, marca o modelo que no distingue mayusculas, y el reporte de reservas con filtro por estado. Tambien tiene un reporte de reservas asincrono con un boton para cancelarlo sin congelar la ventana, y un resumen por estado que usa el Dictionary de ContarReservasPorEstado. Todos los controles se crearon en el disenador. Ademas, el boton Reportes del menu ya abre el formulario. Con esto quedan creados los seis formularios.
